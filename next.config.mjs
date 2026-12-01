@@ -57,6 +57,8 @@ const nextConfig = {
     return [
       // Serve the static Beach Bucket Vite build under /beach-bucket-live
       { source: '/beach-bucket-live', destination: '/beach-bucket-live/index.html' },
+      // Yard Knowledge daily Jamaica quiz: one static page in public/
+      { source: '/quiz', destination: '/quiz.html' },
     ];
   },
 };

@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070a08">
+  <title>Do You Know Jamaica? | Yard Knowledge Daily Quiz</title>
+  <meta name="description" content="Ten quick questions on Jamaican history, heroes and culture. Fifteen seconds each. A new quiz from The Lost Jamaican.">
+  <link rel="canonical" href="https://www.myriehq.com/quiz">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.myriehq.com/quiz">
+  <meta property="og:title" content="Do You Know Jamaica? Take the Yard Knowledge Quiz">
+  <meta property="og:description" content="Ten questions. Fifteen seconds each. Can you get 10 out of 10?">
+  <meta property="og:image" content="https://www.myriehq.com/quiz-assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      --black: #070a08;
+      --green: #009b3a;
+      --green-dark: #006b2a;
+      --gold: #fed100;
+      --cream: #fffaf0;
+      --muted: #c6cec9;
+      --danger: #d84545;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        linear-gradient(33deg, transparent 45%, rgba(254, 209, 0, .15) 45% 48%, transparent 48%),
+        linear-gradient(-33deg, transparent 45%, rgba(0, 155, 58, .16) 45% 48%, transparent 48%),
+        var(--black);
+    }
+
+    button { font: inherit; }
+
+    /* One 9:16 stage. On a phone it fills the screen; on anything wider it stays a
+       centred 9:16 frame. Every size inside is in cqw so the layout scales as one piece. */
+    .app {
+      position: relative;
+      height: 100vh;
+      height: 100dvh;
+      width: min(100vw, calc(100vh * 9 / 16));
+      width: min(100vw, calc(100dvh * 9 / 16));
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      container-type: inline-size;
+      background: #0c120e;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .55);
+    }
+
+    .flag-bar {
+      height: 2.2cqw;
+      flex: 0 0 auto;
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(115deg, var(--green) 0 43%, var(--gold) 43% 48%, var(--black) 48% 52%, var(--gold) 52% 57%, var(--green) 57% 100%);
+    }
+
+    .screen {
+      flex: 1;
+      min-height: 0;
+      padding: 6cqw 6cqw 7cqw;
+      display: none;
+      animation: enter .32s ease both;
+    }
+
+    .screen.active { display: flex; }
+
+    @keyframes enter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2, p { margin-top: 0; }
+    h1 span, .gold { color: var(--gold); }
+
+    .eyebrow {
+      margin: 0 0 3cqw;
+      color: var(--gold);
+      font-size: 3.3cqw;
+      font-weight: 900;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    /* Start screen: full-bleed picture, headline on top, button where the girls point. */
+    .start-screen {
+      position: relative;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0;
+    }
+
+    .start-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .start-screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 10, 8, .88) 0%, rgba(7, 10, 8, .55) 22%, rgba(7, 10, 8, 0) 40%, rgba(7, 10, 8, 0) 62%, rgba(7, 10, 8, .9) 100%);
+      pointer-events: none;
+    }
+
+    .start-top,
+    .start-bottom {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding: 0 6cqw;
+    }
+
+    .start-top { padding-top: 7cqw; }
+    .start-bottom { margin-top: auto; padding-bottom: 8cqw; }
+
+    h1 {
+      margin-bottom: 3cqw;
+      font-size: 14.5cqw;
+      line-height: .9;
+      letter-spacing: -.05em;
+      text-transform: uppercase;
+      text-shadow: 0 .6cqw 3cqw rgba(0, 0, 0, .7);
+    }
+
+    .intro {
+      margin: 0 0 4cqw;
+      color: var(--cream);
+      font-size: 4.3cqw;
+      font-weight: 700;
+      line-height: 1.35;
+      text-shadow: 0 .4cqw 2cqw rgba(0, 0, 0, .8);
+    }
+
+    .daily-tag {
+      margin: 3.5cqw 0 0;
+      color: var(--muted);
+      font-size: 3.2cqw;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .primary {
+      min-height: 15cqw;
+      padding: 3.6cqw 9cqw;
+      border: .5cqw solid var(--gold);
+      border-radius: 999px;
+      color: var(--black);
+      font-size: 5.4cqw;
+      font-weight: 950;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      background: var(--gold);
+      box-shadow: 0 1.6cqw 0 #a98900;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+
+    .start-screen .primary { animation: nudge 1.4s ease-in-out infinite; }
+    @keyframes nudge { 50% { transform: scale(1.06); } }
+
+    .primary:hover { background: #ffe24c; }
+    .primary:active { transform: translateY(1.1cqw); box-shadow: 0 .5cqw 0 #a98900; animation: none; }
+    .primary:focus-visible, .answer:focus-visible { outline: 1cqw solid #fff; outline-offset: .8cqw; }
+
+    .quiz-screen {
+      flex-direction: column;
+      gap: 5cqw;
+    }
+
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4cqw;
+      font-size: 3.5cqw;
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .score-pill {
+      padding: 2cqw 3.4cqw;
+      border: 1px solid rgba(254, 209, 0, .6);
+      border-radius: 999px;
+      color: var(--gold);
+      background: rgba(254, 209, 0, .08);
+    }
+
+    .progress-track {
+      height: 2cqw;
+      flex: 0 0 auto;
+      overflow: hidden;
+      border-radius: 99px;
+      background: #29312d;
+    }
+
+    .progress-bar {
+      width: 10%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--green), var(--gold));
+      transition: width .35s ease;
+    }
+
+    .question-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: start;
+      gap: 4cqw;
+    }
+
+    .question {
+      margin: 0;
+      font-size: 7.4cqw;
+      line-height: 1.1;
+      letter-spacing: -.03em;
+    }
+
+    .timer {
+      --time-color: var(--gold);
+      width: 17cqw;
+      height: 17cqw;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border: 1.2cqw solid var(--time-color);
+      border-radius: 50%;
+      color: var(--time-color);
+      font-size: 6cqw;
+      font-weight: 950;
+    }
+
+    .timer.low { --time-color: #ff6868; animation: pulse .75s infinite alternate; }
+    @keyframes pulse { to { transform: scale(1.07); } }
+
+    .answers {
+      display: grid;
+      gap: 3.2cqw;
+      margin-top: auto;
+    }
+
+    .answer {
+      width: 100%;
+      min-height: 15.5cqw;
+      display: grid;
+      grid-template-columns: 9cqw 1fr;
+      align-items: center;
+      gap: 3.4cqw;
+      padding: 3cqw 4cqw;
+      border: .5cqw solid #36413b;
+      border-radius: 4cqw;
+      color: var(--cream);
+      font-size: 4.7cqw;
+      font-weight: 600;
+      text-align: left;
+      background: #141c17;
+      cursor: pointer;
+      transition: border-color .15s ease, background .15s ease;
+    }
+
+    .answer:hover:not(:disabled) { border-color: var(--gold); background: #1b281f; }
+    .answer:disabled { cursor: default; opacity: .72; }
+    .answer.correct { border-color: #21c764; background: rgba(0, 155, 58, .28); opacity: 1; }
+    .answer.wrong { border-color: #ff6565; background: rgba(216, 69, 69, .2); opacity: 1; }
+
+    .answer-letter {
+      width: 9cqw;
+      height: 9cqw;
+      display: grid;
+      place-items: center;
+      border-radius: 2cqw;
+      color: var(--black);
+      font-weight: 950;
+      background: var(--gold);
+    }
+
+    .feedback {
+      min-height: 16cqw;
+      margin: 0;
+      color: var(--muted);
+      font-size: 4cqw;
+      font-weight: 800;
+      line-height: 1.3;
+      text-align: center;
+    }
+
+    .result-screen {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .result-screen h2 {
+      margin-bottom: 2cqw;
+      font-size: 13cqw;
+      line-height: .95;
+      letter-spacing: -.05em;
+      text-transform: uppercase;
+    }
+
+    .score-ring {
+      width: 46cqw;
+      height: 46cqw;
+      display: grid;
+      place-items: center;
+      margin: 9cqw 0 7cqw;
+      border: 2.6cqw solid var(--green);
+      border-radius: 50%;
+      background: var(--black);
+      box-shadow: 0 0 0 2.4cqw var(--gold);
+    }
+
+    .score-ring strong { font-size: 13cqw; line-height: 1; }
+    .score-ring small { display: block; color: var(--muted); font-size: 4cqw; font-weight: 800; }
+    .result-copy { margin-bottom: 7cqw; color: var(--muted); font-size: 4.6cqw; line-height: 1.5; }
+    .result-next { margin: 6cqw 0 0; color: var(--gold); font-size: 3.8cqw; font-weight: 800; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="flag-bar" aria-hidden="true"></div>
+
+    <section class="screen start-screen active" id="startScreen" aria-labelledby="gameTitle">
+      <img class="start-art" src="quiz-assets/start.jpg" alt="Two Jamaican women pointing to the start button" fetchpriority="high">
+      <div class="start-top">
+        <p class="eyebrow">Yard Knowledge</p>
+        <h1 id="gameTitle">Do you know <span>Jamaica?</span></h1>
+      </div>
+      <div class="start-bottom">
+        <p class="intro">10 questions. 15 seconds each.<br>Test your Jamaican history.</p>
+        <button class="primary" id="startButton" type="button">Start the quiz</button>
+        <p class="daily-tag" id="dailyTag"></p>
+      </div>
+    </section>
+
+    <section class="screen quiz-screen" id="quizScreen" aria-labelledby="questionText">
+      <div class="topline">
+        <span id="questionNumber">Question 1 of 10</span>
+        <span class="score-pill">Score <span id="score">0</span></span>
+      </div>
+      <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="question-row">
+        <h2 class="question" id="questionText"></h2>
+        <div class="timer" id="timer" aria-label="15 seconds remaining"><span id="time">15</span></div>
+      </div>
+      <div class="answers" id="answers"></div>
+      <p class="feedback" id="feedback" aria-live="polite"></p>
+    </section>
+
+    <section class="screen result-screen" id="resultScreen" aria-labelledby="resultTitle">
+      <p class="eyebrow">Quiz complete</p>
+      <h2 id="resultTitle">Big up <span class="gold">yourself!</span></h2>
+      <div class="score-ring" aria-label="Final score">
+        <div><strong id="finalScore">0/10</strong><small id="percentage">0%</small></div>
+      </div>
+      <p class="result-copy" id="resultCopy"></p>
+      <button class="primary" id="playAgainButton" type="button">Play again</button>
+      <p class="result-next">Come back tomorrow for a new quiz.</p>
+    </section>
+  </main>
+
+  <script>
+    // One entry per day, oldest first. The page plays the newest set whose date
+    // (Jamaica time) has arrived, so a set added ahead of time goes live on its day.
+    const dailySets = [
+      {
+        date: "2026-12-01",
+        questions: [
+          {
+            question: "In what year did Jamaica gain independence?",
+            answers: ["1958", "1962", "1966", "1972"],
+            correct: 1,
+            fact: "Jamaica became independent on 6 August 1962."
+          },
+          {
+            question: "Who was Jamaica's first prime minister?",
+            answers: ["Michael Manley", "Alexander Bustamante", "Norman Manley", "Hugh Shearer"],
+            correct: 1,
+            fact: "Sir Alexander Bustamante became the first prime minister in 1962."
+          },
+          {
+            question: "Which Kingston community is widely called the birthplace of reggae?",
+            answers: ["Half Way Tree", "New Kingston", "Trench Town", "Port Royal"],
+            correct: 2,
+            fact: "Trench Town in Kingston nurtured many pioneers of reggae."
+          },
+          {
+            question: "Which national hero led the 1865 Morant Bay Rebellion?",
+            answers: ["Paul Bogle", "Sam Sharpe", "Nanny of the Maroons", "Marcus Garvey"],
+            correct: 0,
+            fact: "Paul Bogle led protesters to the Morant Bay courthouse in 1865."
+          },
+          {
+            question: "Which Jamaican folk music came before ska and reggae?",
+            answers: ["Calypso", "Mento", "Soca", "Merengue"],
+            correct: 1,
+            fact: "Mento developed in Jamaica and helped shape ska and reggae."
+          },
+          {
+            question: "Which mountain is Jamaica's highest point?",
+            answers: ["Catherine's Peak", "Blue Mountain Peak", "Mount Diablo", "John Crow Peak"],
+            correct: 1,
+            fact: "Blue Mountain Peak rises 2,256 metres above sea level."
+          },
+          {
+            question: "Who was the first Jamaican to win Miss World?",
+            answers: ["Lisa Hanna", "Toni-Ann Singh", "Carole Joan Crawford", "Cindy Breakspeare"],
+            correct: 2,
+            fact: "Carole Joan Crawford won Miss World in 1963."
+          },
+          {
+            question: "What is Jamaica's national motto?",
+            answers: ["Unity Is Strength", "One Love, One Heart", "Out of Many, One People", "Forward Together"],
+            correct: 2,
+            fact: "Jamaica's motto is “Out of Many, One People.”"
+          },
+          {
+            question: "Which Jamaican sprinter set world records in both the 100 m and 200 m at the 2008 Beijing Olympics?",
+            answers: ["Asafa Powell", "Yohan Blake", "Usain Bolt", "Don Quarrie"],
+            correct: 2,
+            fact: "Usain Bolt ran 9.69 and 19.30 in Beijing in 2008."
+          },
+          {
+            question: "Ackee is paired with which ingredient in Jamaica's national dish?",
+            answers: ["Saltfish", "Jerk chicken", "Callaloo", "Pepper shrimp"],
+            correct: 0,
+            fact: "Ackee and saltfish is Jamaica's national dish."
+          }
+        ]
+      }
+    ];
+
+    function todaysSet() {
+      const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Jamaica" });
+      const live = dailySets.filter(set => set.date <= today);
+      return live.length ? live[live.length - 1] : dailySets[0];
+    }
+
+    const activeSet = todaysSet();
+    const questions = activeSet.questions;
+    const SECONDS_PER_QUESTION = 15;
+    const REVEAL_MS = 2600;
+
+    const screens = {
+      start: document.getElementById("startScreen"),
+      quiz: document.getElementById("quizScreen"),
+      result: document.getElementById("resultScreen")
+    };
+    const questionNumber = document.getElementById("questionNumber");
+    const questionText = document.getElementById("questionText");
+    const scoreText = document.getElementById("score");
+    const progressBar = document.getElementById("progressBar");
+    const answersElement = document.getElementById("answers");
+    const feedback = document.getElementById("feedback");
+    const timerElement = document.getElementById("timer");
+    const timeElement = document.getElementById("time");
+
+    const setDate = new Date(`${activeSet.date}T12:00:00`);
+    document.getElementById("dailyTag").textContent =
+      `Quiz for ${setDate.toLocaleDateString("en-US", { month: "long", day: "numeric" })}`;
+
+    let questionIndex = 0;
+    let score = 0;
+    let secondsLeft = SECONDS_PER_QUESTION;
+    let timerId = null;
+    let locked = false;
+
+    function showScreen(name) {
+      Object.values(screens).forEach(screen => screen.classList.remove("active"));
+      screens[name].classList.add("active");
+    }
+
+    function startGame() {
+      questionIndex = 0;
+      score = 0;
+      scoreText.textContent = "0";
+      showScreen("quiz");
+      showQuestion();
+    }
+
+    function showQuestion() {
+      clearInterval(timerId);
+      locked = false;
+      secondsLeft = SECONDS_PER_QUESTION;
+      feedback.textContent = "";
+      timerElement.classList.remove("low");
+      updateTimer();
+
+      const current = questions[questionIndex];
+      questionNumber.textContent = `Question ${questionIndex + 1} of ${questions.length}`;
+      progressBar.style.width = `${((questionIndex + 1) / questions.length) * 100}%`;
+      questionText.textContent = current.question;
+      answersElement.replaceChildren();
+
+      current.answers.forEach((answer, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "answer";
+        const letter = document.createElement("span");
+        letter.className = "answer-letter";
+        letter.setAttribute("aria-hidden", "true");
+        letter.textContent = String.fromCharCode(65 + index);
+        const label = document.createElement("span");
+        label.textContent = answer;
+        button.append(letter, label);
+        button.addEventListener("click", () => chooseAnswer(index));
+        answersElement.appendChild(button);
+      });
+
+      timerId = setInterval(() => {
+        secondsLeft -= 1;
+        updateTimer();
+        if (secondsLeft <= 0) {
+          clearInterval(timerId);
+          revealAnswer(null);
+        }
+      }, 1000);
+    }
+
+    function updateTimer() {
+      timeElement.textContent = secondsLeft;
+      timerElement.setAttribute("aria-label", `${secondsLeft} second${secondsLeft === 1 ? "" : "s"} remaining`);
+      timerElement.classList.toggle("low", secondsLeft <= 5);
+    }
+
+    function chooseAnswer(selectedIndex) {
+      if (locked) return;
+      clearInterval(timerId);
+      revealAnswer(selectedIndex);
+    }
+
+    function revealAnswer(selectedIndex) {
+      locked = true;
+      const current = questions[questionIndex];
+      const buttons = [...answersElement.querySelectorAll(".answer")];
+
+      buttons.forEach((button, index) => {
+        button.disabled = true;
+        if (index === current.correct) button.classList.add("correct");
+        if (index === selectedIndex && selectedIndex !== current.correct) button.classList.add("wrong");
+      });
+
+      if (selectedIndex === current.correct) {
+        score += 1;
+        scoreText.textContent = score;
+        feedback.textContent = `Correct! ${current.fact}`;
+      } else if (selectedIndex === null) {
+        feedback.textContent = `Time's up. ${current.fact}`;
+      } else {
+        feedback.textContent = `Not quite. ${current.fact}`;
+      }
+
+      setTimeout(() => {
+        questionIndex += 1;
+        if (questionIndex < questions.length) showQuestion();
+        else showResults();
+      }, REVEAL_MS);
+    }
+
+    function showResults() {
+      clearInterval(timerId);
+      const percentage = Math.round((score / questions.length) * 100);
+      document.getElementById("finalScore").textContent = `${score}/${questions.length}`;
+      document.getElementById("percentage").textContent = `${percentage}%`;
+
+      let message = "Every round teaches something new. Run it back and climb the scoreboard.";
+      if (score === questions.length) message = "Perfect score. Your Jamaican knowledge is top class. Certified yard scholar!";
+      else if (score >= 8) message = "Excellent work. You know the island's history, heroes and culture very well.";
+      else if (score >= 5) message = "Solid score. You have the foundation. One more round could take you to the top.";
+
+      document.getElementById("resultCopy").textContent = message;
+      showScreen("result");
+    }
+
+    document.getElementById("startButton").addEventListener("click", startGame);
+    document.getElementById("playAgainButton").addEventListener("click", startGame);
+  </script>
+</body>
+</html>
