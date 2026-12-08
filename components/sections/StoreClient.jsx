@@ -594,7 +594,7 @@ function DropPanel({ p, large = false, onAdd }) {
           </div>
         )}
         <button type="button" className="drop-buy" onClick={add} disabled={!chosen}>{added ? 'Added to cart' : 'Add to cart'}</button>
-        <p className="drop-fine">Printed to order · ships in 3–7 business days · The Lost Jamaican · We Never Lose</p>
+        <p className="drop-fine">Printed to order · arrives in 5–10 business days · The Lost Jamaican · We Never Lose</p>
       </div>
     </article>
   );
@@ -1066,7 +1066,7 @@ function BBProduct({ p, onAdd, onClose, onCheckout, onOpen, cartCount = 0, busy 
           </div>
           <p className="bb-rail-fine">
             {sellable
-              ? 'Printed to order · ships in 3–7 business days · secure checkout via Stripe'
+              ? 'Printed to order · arrives in 5–10 business days · secure checkout via Stripe'
               : 'This piece is not open for orders yet.'}
           </p>
 
@@ -1085,7 +1085,7 @@ function BBProduct({ p, onAdd, onClose, onCheckout, onOpen, cartCount = 0, busy 
           </details>
           <details className="bb-acc">
             <summary>Shipping &amp; Returns</summary>
-            <p>Made and shipped from the print house in 3–7 business days. Faulty or misprinted items are replaced free.</p>
+            <p>Printed to order and delivered in 5 to 10 business days with standard shipping, or 3 to 5 with express. Faulty or misprinted items are replaced free.</p>
           </details>
 
           <ul className="bb-services">
@@ -1101,6 +1101,9 @@ function BBProduct({ p, onAdd, onClose, onCheckout, onOpen, cartCount = 0, busy 
 }
 
 
+const CART_KEY = 'tlj-cart';
+const CART_TTL = 7 * 24 * 60 * 60 * 1000;
+
 export default function StoreClient() {
   // Dark is the default, rendered on the server. /store?theme=light drops it,
   // so the previous look stays one URL away for comparison.
@@ -1114,9 +1117,39 @@ export default function StoreClient() {
   }, []);
 
   const [cart, setCart] = useState([]);
+  const [busy, setBusy] = useState(false);
+  // The bag lives in this browser for a week, so a refresh, a second tab or the
+  // Back button on Stripe's page no longer empties it. The save runs before the
+  // restore on first render and is skipped until the restore has happened, so
+  // an empty first render never overwrites a saved bag.
+  const cartRestored = useRef(false);
+  useEffect(() => {
+    if (!cartRestored.current) return;
+    try {
+      if (cart.length) window.localStorage.setItem(CART_KEY, JSON.stringify({ at: Date.now(), items: cart }));
+      else window.localStorage.removeItem(CART_KEY);
+    } catch {}
+  }, [cart]);
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(window.localStorage.getItem(CART_KEY) || 'null');
+      if (saved && Array.isArray(saved.items) && Date.now() - saved.at < CART_TTL) {
+        // Pieces since taken out of the shop are dropped rather than sent to checkout.
+        const items = saved.items.filter((i) => i && i.key && !String(i.key).startsWith('c30-'));
+        // Read after hydration on purpose: the server has no bag to render.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        if (items.length) setCart(items);
+      }
+    } catch {}
+    cartRestored.current = true;
+    // Coming back from Stripe with Back restores this page from the browser's
+    // cache with the Checkout button still reading "Opening…". Reset it.
+    const onShow = (e) => { if (e.persisted) setBusy(false); };
+    window.addEventListener('pageshow', onShow);
+    return () => window.removeEventListener('pageshow', onShow);
+  }, []);
   const [dept, setDept] = useState('all');
   const shopResults = useMemo(() => (dept === 'all' ? CATALOGUE : CATALOGUE.filter((i) => i.dept === dept)), [dept]);
-  const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [facet, setFacet] = useState('all');
   const [sort, setSort] = useState('relevant');
@@ -1217,7 +1250,7 @@ export default function StoreClient() {
       const cc = cart.filter((i) => i.source === 'customcat');
       const pf = cart.filter((i) => i.source !== 'customcat');
       if (cc.length && pf.length) {
-        setErr('Please check out the Best Sellers separately from the Island Line.');
+        setErr('Please check out the Island Line pieces separately from the rest of your bag.');
         setBusy(false);
         return;
       }
@@ -1293,7 +1326,7 @@ export default function StoreClient() {
       <div className="drop-strip" role="note">
         <span className="drop-strip-live" aria-hidden="true" />
         <strong>Drop 01 is live</strong>
-        <span>· launch pricing until the next drop lands · printed to order, ships in 3–7 days</span>
+        <span>· launch pricing until the next drop lands · printed to order, arrives in 5–10 business days</span>
       </div>
 
       {/* ============ One shop, one flow ============ *
@@ -1322,14 +1355,17 @@ export default function StoreClient() {
 
           <div className="bb-bar is-sticky is-dark">
             <p className="bb-bar-count">{shopResults.length} {shopResults.length === 1 ? 'item' : 'items'}</p>
-            <div className="drop-pills" role="group" aria-label="Shop by department">
-              <button type="button" className={`etsy-pill${dept === 'all' ? ' is-on' : ''}`} onClick={() => setDept('all')} aria-pressed={dept === 'all'}>All</button>
-              {DEPARTMENTS.map((d) => (
-                <button key={d.id} type="button" className={`etsy-pill${dept === d.id ? ' is-on' : ''}`} onClick={() => setDept(d.id)} aria-pressed={dept === d.id}>
-                  {d.label}
-                </button>
-              ))}
-            </div>
+            {/* With one department left, "All" and its single tab show the same grid. */}
+            {DEPARTMENTS.length > 1 && (
+              <div className="drop-pills" role="group" aria-label="Shop by department">
+                <button type="button" className={`etsy-pill${dept === 'all' ? ' is-on' : ''}`} onClick={() => setDept('all')} aria-pressed={dept === 'all'}>All</button>
+                {DEPARTMENTS.map((d) => (
+                  <button key={d.id} type="button" className={`etsy-pill${dept === d.id ? ' is-on' : ''}`} onClick={() => setDept(d.id)} aria-pressed={dept === d.id}>
+                    {d.label}
+                  </button>
+                ))}
+              </div>
+            )}
             {/* Once something is in the bag there has to be a way to pay from
                 the shop itself. Until now the only Checkout lived inside a
                 product, so going back to browse stranded the buyer. */}

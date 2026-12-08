@@ -21,6 +21,28 @@ const DESIGN_NAMES = {
   'c30-30': '876 Land We Love', 'c30-02': 'Dad Dictionary',
 };
 
+// The premium line's display names, so a buyer's Stripe page and receipt say
+// "Wah Gwaan" rather than the internal key. Kept inline for the same reason as
+// PRICES above; mirrors PREMIUM_PRODUCTS in lib/store-products.js.
+const PREMIUM_NAMES = {
+  'premium-wahgwaan-black': 'Wah Gwaan',
+  'premium-876-black': '876',
+  'premium-tallawah-black': 'Likkle But Tallawah',
+  'premium-notperfect-black': 'Not Perfect But Jamaican',
+  'premium-xmark-black': 'The Lost Jamaican X',
+  'premium-cho-black': 'Cho!',
+  'premium-rhaatid-black': 'Rhaatid!',
+  'premium-sooncome-black': 'Soon Come',
+  'premium-dunkno-black': 'Dun Kno',
+  'premium-kissmiteeth-black': 'Kiss Mi Teeth',
+  'premium-walkgood-black': 'Walk Good',
+  'premium-believe-black': 'Believe Inna Yuhself',
+  'premium-neverlose-black': 'We Never Lose',
+  'premium-money-black': 'More Money Than Last Year',
+  'premium-neverlose-hoodie-black': 'We Never Lose',
+  'premium-money-hoodie-black': 'More Money Than Last Year',
+};
+
 export async function POST(req) {
   try {
     const sKey = process.env.STRIPE_SECRET_KEY;
@@ -33,7 +55,7 @@ export async function POST(req) {
     }
 
     const origin =
-      process.env.NEXT_PUBLIC_SITE_URL || req.headers.get('origin') || 'https://myriehq.com';
+      process.env.NEXT_PUBLIC_SITE_URL || req.headers.get('origin') || 'https://www.myriehq.com';
 
     const line_items = [];
     const fulfil = [];
@@ -48,7 +70,7 @@ export async function POST(req) {
       const priceInfo = PRICES[blankKey];
       if (!priceInfo) continue;
       
-      const designName = DESIGN_NAMES[key] || key;
+      const designName = DESIGN_NAMES[key] || PREMIUM_NAMES[key] || key;
       const productName = `${designName} - ${priceInfo.name}`;
       
       line_items.push({
