@@ -1,8 +1,10 @@
-export const metadata = {
+import { pageMeta } from '../../lib/seo';
+export const metadata = pageMeta({
   title: 'Menu Magic App',
-  description: 'Menu Magic app by Myrie HQ.',
-  alternates: { canonical: 'https://www.myriehq.com/magic-menu' },
-};
+  description:
+    'Menu Magic by Myrie HQ: one app for restaurant menus, recipes, food costing and branded social content, built by a working bar and grill GM.',
+  path: '/magic-menu',
+});
 
 const modules = [
   {

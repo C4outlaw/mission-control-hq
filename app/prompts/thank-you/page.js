@@ -1,4 +1,4 @@
-export const metadata = { title: 'Thank you — MyrieHQ Prompt Packs' };
+export const metadata = { title: 'Thank you — Prompt Packs', robots: { index: false, follow: false } };
 
 export default function ThankYou() {
   return (

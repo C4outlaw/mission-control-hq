@@ -1,3 +1,4 @@
+import { pageMeta } from '../../lib/seo';
 import Footer from '../../components/layout/Footer';
 import SiteNav from '../../components/layout/SiteNav';
 import HeroCinematic from '../../components/sections/HeroCinematic';
@@ -14,11 +15,12 @@ import HomeMobileCTA from '../../components/sections/HomeMobileCTA';
 import HomeProcess from '../../components/sections/HomeProcess';
 import HomeContact from '../../components/sections/HomeContact';
 
-export const metadata = {
+export const metadata = pageMeta({
   title: 'Restaurant & Local Business Marketing Agency',
-  description: 'Myrie HQ builds websites, brand commercials and marketing systems for restaurants, bars and local businesses in Daytona Beach and Orlando.',
-  alternates: { canonical: 'https://www.myriehq.com/agency' },
-};
+  description:
+    'Myrie HQ builds websites, brand commercials and marketing systems for restaurants, bars and local businesses in Daytona Beach and Orlando.',
+  path: '/agency',
+});
 
 const localBusinessSchema = {
   '@context': 'https://schema.org',

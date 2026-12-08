@@ -1139,19 +1139,9 @@ export default function StoreClient() {
   const [welcomePlaying, setWelcomePlaying] = useState(false);
   const welcomeRef = useRef(null);
 
-  // Phones get a 2.3MB cut of the same 16:9 film instead of the 8.2MB master —
-  // on cellular the big one leaves the hero blank long enough to look broken.
-  // Starts on the desktop file so the server-rendered markup matches, then
-  // swaps before paint on small screens.
-  const [heroSrc, setHeroSrc] = useState('/store/hero.mp4');
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return;
-    const mq = window.matchMedia('(max-width: 768px)');
-    const pick = () => setHeroSrc(mq.matches ? '/store/hero-mobile.mp4' : '/store/hero.mp4');
-    pick();
-    mq.addEventListener('change', pick);
-    return () => mq.removeEventListener('change', pick);
-  }, []);
+  // Phones get a 2.3MB cut of the same 16:9 film instead of the 8.2MB master.
+  // The pick happens in the <source media> list below, before any byte loads:
+  // swapping src after hydration let phones start on the 8.2MB file first.
 
   function toggleWelcome() {
     const v = document.querySelector('.tls-hero-media video');
@@ -1267,11 +1257,12 @@ export default function StoreClient() {
         <div className="tls-hero-media" aria-hidden="true">
           {heroVideoOk ? (
             <video
-              src={heroSrc}
               poster="/store/hero-poster.webp"
               autoPlay muted loop playsInline preload="metadata"
-              onError={() => setHeroVideoOk(false)}
-            />
+            >
+              <source media="(max-width: 768px)" src="/store/hero-mobile.mp4" type="video/mp4" />
+              <source src="/store/hero.mp4" type="video/mp4" onError={() => setHeroVideoOk(false)} />
+            </video>
           ) : (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img src="/store/hero-poster.webp" alt="" />
@@ -1283,7 +1274,7 @@ export default function StoreClient() {
               <button className="tls-link tls-sound" onClick={toggleWelcome} aria-pressed={welcomePlaying}>
                 {welcomePlaying ? '🔇 Mute' : '🔊 Hear di welcome'}
               </button>
-              <a href="#drop" className="tls-link">Shop Drop 01</a>
+              <a href="#shop" className="tls-link">Shop Drop 01</a>
             </div>
           </div>
         </div>

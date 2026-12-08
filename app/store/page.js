@@ -1,3 +1,4 @@
+import { pageMeta } from '../../lib/seo';
 import SiteNav from '../../components/layout/SiteNav';
 import Footer from '../../components/layout/Footer';
 import StoreClient from '../../components/sections/StoreClient';
@@ -5,13 +6,12 @@ import './store.css';
 import './store-dark.css';
 import '../studio/studio.css';
 
-export const metadata = {
+export const metadata = pageMeta({
   title: 'The Lost Jamaican Store',
-  description: 'Shop original designs on premium tees, hoodies, mugs, and caps.',
-  alternates: {
-    canonical: 'https://www.myriehq.com/store',
-  },
-};
+  description:
+    'Jamaican slang tees and hoodies from The Lost Jamaican: Wah Gwaan, Likkle But Tallawah, 876 and more. Printed to order, ships in 3 to 7 days.',
+  path: '/store',
+});
 
 export default function StorePage() {
   return (

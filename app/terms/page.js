@@ -1,12 +1,14 @@
+import { pageMeta } from '../../lib/seo';
 import SiteNav from '../../components/layout/SiteNav';
 import Footer from '../../components/layout/Footer';
 import LegalPage from '../../components/sections/LegalPage';
 
-export const metadata = {
+export const metadata = pageMeta({
   title: 'Terms of Service',
-  description: 'The terms you agree to when you buy from or use Myrie HQ.',
-  alternates: { canonical: 'https://www.myriehq.com/terms' },
-};
+  description:
+    'The terms you agree to when you buy from or use Myrie HQ.',
+  path: '/terms',
+});
 
 export default function TermsPage() {
   return (

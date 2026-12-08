@@ -1,8 +1,14 @@
+import { pageMeta } from '../../lib/seo';
 import SiteNav from '../../components/layout/SiteNav';
 import Footer from '../../components/layout/Footer';
 import Showreel from './Showreel';
 import './studio.css';
-export const metadata = { title: 'The Lost Jamaican Studio | Films, Websites & Rates', description: 'Cinematic stories, social shorts, AI music videos and website services from Myrie. Watch the work and download the client flyer.', alternates: { canonical: 'https://www.myriehq.com/studio' } };
+export const metadata = pageMeta({
+  title: 'The Lost Jamaican Studio | Films, Websites & Rates',
+  description:
+    'Cinematic stories, social shorts, AI music videos and website services from Myrie. Watch the work and download the client flyer.',
+  path: '/studio',
+});
 const rates = [ ['Social Short', '$150', 'Up to 90 seconds'], ['True Story Short', '$250', 'Up to 90 seconds'], ['Cinematic Short', '$300', 'Up to 3 minutes'], ['AI Music Video', '$150', 'Up to 90 seconds'], ['Website Review', 'From $150', 'Know what to improve'], ['Website Fix', 'From $499', 'Turn the review into action'] ];
 export default function StudioPage() { return <div className="myrie-marketing site studio-site"><SiteNav /><main className="studio-main">
   <section className="studio-hero"><div><p className="studio-eyebrow">THE LOST JAMAICAN / CREATIVE STUDIO</p><h1>Your story.<br /><em>Made cinematic.</em></h1><p className="studio-intro">Short films with a point of view. Music videos with a pulse. Websites that turn interest into a next step.</p><div className="studio-actions"><a className="studio-primary" href="#showreel">Watch the work ↓</a><a className="studio-secondary" href="#flyer">Download client flyer</a></div><p className="studio-note">Created by Myrie · Daytona Beach, Florida</p></div><div className="studio-hero-art" aria-hidden="true"><span>THE LOST<br />JAMAICAN</span><div>STORIES / CULTURE / CREATIVE</div><b>MAKE IT<br /><em>MEAN SOMETHING.</em></b></div></section>

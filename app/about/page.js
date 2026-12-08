@@ -1,13 +1,14 @@
+import { pageMeta } from '../../lib/seo';
 import Footer from '../../components/layout/Footer';
 import SiteNav from '../../components/layout/SiteNav';
 import AboutClient from '../../components/sections/AboutClient';
 
-export const metadata = {
+export const metadata = pageMeta({
   title: 'About O’Neill Myrie',
   description:
     'Founder of Myrie HQ and GM at The Beach Bucket, pairing real hospitality operations with modern marketing systems for Daytona Beach and Orlando businesses.',
-  alternates: { canonical: 'https://www.myriehq.com/about' },
-};
+  path: '/about',
+});
 
 export default function AboutPage() {
   return (

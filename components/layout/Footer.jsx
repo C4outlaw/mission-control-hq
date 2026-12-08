@@ -14,7 +14,7 @@ export default function Footer() {
   const work = [
     { label: t('footer.work_brand'), href: '/projects/beach-bucket-design' },
     { label: t('footer.work_full'),  href: '/projects' },
-    { label: t('footer.work_mm'),    href: '/#try-app' },
+    { label: t('footer.work_mm'),    href: '/agency#try-app' },
   ];
   const socials = [
     {
@@ -35,9 +35,9 @@ export default function Footer() {
   ];
   const company = [
     { label: t('footer.co_about'),    href: '/about' },
-    { label: t('footer.co_services'), href: '/#bundle' },
-    { label: t('footer.co_work'),     href: '/#showcase' },
-    { label: t('footer.co_contact'),  href: '/#contact' },
+    { label: t('footer.co_services'), href: '/agency#bundle' },
+    { label: t('footer.co_work'),     href: '/agency#showcase' },
+    { label: t('footer.co_contact'),  href: '/agency#contact' },
   ];
   return (
     <footer className="ti-footer">

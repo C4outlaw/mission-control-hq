@@ -1,13 +1,14 @@
+import { pageMeta } from '../../lib/seo';
 import SiteNav from '../../components/layout/SiteNav';
 import Footer from '../../components/layout/Footer';
 import LegalPage from '../../components/sections/LegalPage';
 
-export const metadata = {
+export const metadata = pageMeta({
   title: 'Privacy Policy',
   description:
     'What Myrie HQ collects, why, who it is shared with, and how to have it deleted.',
-  alternates: { canonical: 'https://www.myriehq.com/privacy' },
-};
+  path: '/privacy',
+});
 
 export default function PrivacyPage() {
   return (
