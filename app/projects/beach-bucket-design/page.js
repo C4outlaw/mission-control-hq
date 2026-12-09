@@ -1,11 +1,14 @@
+import { pageMeta } from '../../../lib/seo';
 import Footer from '../../../components/layout/Footer';
 import SiteNav from '../../../components/layout/SiteNav';
 import BeachBucketClient from '../../../components/sections/BeachBucketClient';
 
-export const metadata = {
-  title: 'Hospitality Brand Design Work · Myrie HQ',
-  description: 'Selected design work for hospitality clients: daily drink-special social graphics, signature cocktail cards, breakfast menu photography, and full menu rebuilds.',
-};
+export const metadata = pageMeta({
+  title: 'Hospitality Brand Design Work',
+  description:
+    'Selected design work for hospitality clients: daily drink-special social graphics, signature cocktail cards, breakfast menu photography, and full menu rebuilds.',
+  path: '/projects/beach-bucket-design',
+});
 
 export default function DesignPortfolioPage() {
   return (

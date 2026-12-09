@@ -58,7 +58,7 @@ export default function SiteNav({ links }) {
           <a className="site-nav-shop" href="/store" onClick={() => setMenuOpen(false)}>Shop</a>
           <LanguageToggle />
           <ThemeToggle />
-          <a className="site-nav-cta" href="/#contact" onClick={() => setMenuOpen(false)}>
+          <a className="site-nav-cta" href="/agency#contact" onClick={() => setMenuOpen(false)}>
             <span>{t('nav.book_call')}</span>
             <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
           </a>
@@ -81,7 +81,7 @@ export default function SiteNav({ links }) {
             <a key={item.href} href={item.href} className={item.className} onClick={() => setMenuOpen(false)}>{item.label}</a>
           ))}
         </nav>
-        <a className="site-nav-drawer-cta" href="/#contact" onClick={() => setMenuOpen(false)}>
+        <a className="site-nav-drawer-cta" href="/agency#contact" onClick={() => setMenuOpen(false)}>
           {t('nav.book_call')} →
         </a>
       </div>

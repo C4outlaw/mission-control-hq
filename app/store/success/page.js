@@ -9,11 +9,15 @@
  */
 
 import Link from 'next/link';
+import ClearCart from '../../../components/store/ClearCart';
 import { stripeClient, toOrderView, money } from '../../../lib/order-view';
 import '../store.css';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Order confirmed | The Lost Jamaican' };
+export const metadata = {
+  title: { absolute: 'Order confirmed | The Lost Jamaican' },
+  robots: { index: false, follow: false },
+};
 
 export default async function SuccessPage({ searchParams }) {
   const { session_id: sessionId } = await searchParams;
@@ -39,6 +43,7 @@ export default async function SuccessPage({ searchParams }) {
       <div className="ord-wrap">
         {order && order.status.state !== 'unpaid' ? (
           <>
+            <ClearCart />
             <p className="ord-eyebrow">The Lost Jamaican</p>
             <h1 className="ord-head">Thank you. Your order is in.</h1>
             <p className="ord-lede">

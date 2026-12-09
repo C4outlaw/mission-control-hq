@@ -1,12 +1,14 @@
+import { pageMeta } from '../../../lib/seo';
 import Footer from '../../../components/layout/Footer';
 import SiteNav from '../../../components/layout/SiteNav';
 import BeachBucketWebsiteClient from '../../../components/sections/BeachBucketWebsiteClient';
 
-export const metadata = {
-  title: 'The Beach Bucket Website · Myrie HQ Portfolio',
+export const metadata = pageMeta({
+  title: 'The Beach Bucket Website · Portfolio',
   description:
-    'A full premium hospitality website we built and shipped for The Beach Bucket — cinematic video hero, editorial menu with 80 photoreal dish photos, interactive gift cards, full English + Spanish translation, deployed on Vercel.',
-};
+    'A full premium hospitality website we built and shipped for The Beach Bucket: cinematic video hero, editorial menu with 80 photoreal dish photos, interactive gift cards, full English and Spanish translation.',
+  path: '/projects/beach-bucket-website',
+});
 
 export default function BeachBucketWebsitePage() {
   return (

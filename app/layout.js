@@ -36,6 +36,11 @@ export const metadata = {
     'local SEO Orlando',
     'Myrie HQ',
   ],
+  // Google Search Console: set GOOGLE_SITE_VERIFICATION in Vercel to the
+  // content value of the HTML-tag method, redeploy, then press Verify.
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
   openGraph: {
     type: 'website',
     url: 'https://www.myriehq.com',

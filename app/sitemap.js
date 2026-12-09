@@ -59,6 +59,10 @@ export default function sitemap() {
       changeFrequency: 'weekly',
       priority: 0.7,
     },
+    { url: `${base}/projects/beach-bucket-website`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${base}/projects/beach-bucket-design`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
+    // Yard Knowledge daily quiz (static page rewritten from /quiz).
+    { url: `${base}/quiz`, lastModified: now, changeFrequency: 'daily', priority: 0.6 },
     {
       url: `${base}/agency`,
       lastModified: now,

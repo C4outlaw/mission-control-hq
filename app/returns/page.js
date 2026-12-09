@@ -1,13 +1,14 @@
+import { pageMeta } from '../../lib/seo';
 import SiteNav from '../../components/layout/SiteNav';
 import Footer from '../../components/layout/Footer';
 import LegalPage from '../../components/sections/LegalPage';
 
-export const metadata = {
+export const metadata = pageMeta({
   title: 'Returns & Refunds',
   description:
     'The Lost Jamaican returns policy: 30 days from delivery, replacements for anything damaged, defective or wrong.',
-  alternates: { canonical: 'https://www.myriehq.com/returns' },
-};
+  path: '/returns',
+});
 
 export default function ReturnsPage() {
   return (

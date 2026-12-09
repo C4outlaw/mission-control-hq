@@ -1,12 +1,14 @@
+import { pageMeta } from '../../lib/seo';
 import Footer from '../../components/layout/Footer';
 import SiteNav from '../../components/layout/SiteNav';
 import ProjectsClient from '../../components/sections/ProjectsClient';
 
-export const metadata = {
-  title: 'Portfolio · Myrie HQ',
-  description: 'Work for restaurants, bars and local businesses in Daytona Beach and Orlando: websites, brand commercials, daily specials and marketing automation.',
-  alternates: { canonical: 'https://www.myriehq.com/projects' },
-};
+export const metadata = pageMeta({
+  title: 'Portfolio',
+  description:
+    'Work for restaurants, bars and local businesses in Daytona Beach and Orlando: websites, brand commercials, daily specials and marketing automation.',
+  path: '/projects',
+});
 
 export default function ProjectsPage() {
   return (
