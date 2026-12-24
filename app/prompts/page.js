@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { PACKS, availableExtras, BASE } from "../../lib/prompt-packs";
 import "./packs.css";
 
@@ -8,6 +8,7 @@ const productUrl = (id) => "/prompts?pack=" + encodeURIComponent(id);
 export default function PromptsPage() {
   const [selected, select] = useState(null);
   const [query, search] = useState("");
+  const searchBox = useRef(null);
   const [amount, setAmount] = useState(String(BASE.defaultAmount / 100));
   const [picked, setPicked] = useState([]);
   const [busy, setBusy] = useState(false);
@@ -21,6 +22,8 @@ export default function PromptsPage() {
     setCopied("");
   }
   useEffect(() => {
+    // Keep text entered into the server-rendered field before React was ready.
+    if (searchBox.current) search(searchBox.current.value);
     function sync() {
       reset(new URLSearchParams(window.location.search).get("pack"));
     }
@@ -102,7 +105,8 @@ export default function PromptsPage() {
               type="search"
               placeholder="Search by video title or artist"
               aria-label="Search by video title or artist"
-              value={query}
+              ref={searchBox}
+              defaultValue={query}
               onChange={(e) => search(e.target.value)}
             />
             <div className="packGrid">
@@ -130,7 +134,11 @@ export default function PromptsPage() {
             {!results.length && (
               <p role="status">
                 No matching pack yet.{" "}
-                <button onClick={() => search("")}>Show all packs</button>
+                <button onClick={() => {
+                  searchBox.current.value = "";
+                  search("");
+                  searchBox.current.focus();
+                }}>Show all packs</button>
               </p>
             )}
           </>

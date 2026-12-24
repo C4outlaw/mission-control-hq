@@ -4,12 +4,16 @@ import Reveal from '../motion/Reveal';
 import Magnetic from '../motion/Magnetic';
 import { useT } from '../../lib/i18n';
 
-export default function HomeContact() {
+export default function HomeContact({ agency = false }) {
   const { t } = useT();
   const [status, setStatus] = useState('idle'); // idle | sending | done | error
   const [form, setForm] = useState({ name: '', restaurant: '', phone: '', email: '', message: '', company: '' });
 
-  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+  const set = (k) => (e) => {
+    const value = e.target.value;
+    if (status === 'invalid') setStatus('idle');
+    setForm((f) => ({ ...f, [k]: value }));
+  };
 
   const submit = async (e) => {
     e.preventDefault();
@@ -34,10 +38,10 @@ export default function HomeContact() {
   return (
     <section id="contact" className="contact-block">
       <div className="shell contact-inner">
-        <Reveal><h2 className="tropical-h2 contact-title">{t('contact.headline')}</h2></Reveal>
-        <Reveal delay={0.1}><p className="lead contact-sub">{t('contact.sub')}</p></Reveal>
+        <Reveal><h2 className="tropical-h2 contact-title">{agency ? 'Tell us about your project' : t('contact.headline')}</h2></Reveal>
+        <Reveal delay={0.1}><p className="lead contact-sub">{agency ? 'Share your name and either a phone number or email so Myrie can follow up.' : t('contact.sub')}</p></Reveal>
         <Reveal delay={0.15}>
-          <p className="contact-reassure">Free strategy call · No contracts · First results in 30 days</p>
+          {!agency && <p className="contact-reassure">Free strategy call · No contracts · First results in 30 days</p>}
         </Reveal>
 
         {status === 'done' ? (
@@ -56,7 +60,7 @@ export default function HomeContact() {
                 <input className="cf-input" type="text" placeholder="Restaurant / business" value={form.restaurant} onChange={set('restaurant')} aria-label="Restaurant or business" autoComplete="organization" />
               </div>
               <div className="cf-row">
-                <input className="cf-input" type="tel" placeholder="Phone *" value={form.phone} onChange={set('phone')} aria-label="Phone" autoComplete="tel" />
+                <input className="cf-input" type="tel" placeholder="Phone" value={form.phone} onChange={set('phone')} aria-label="Phone" autoComplete="tel" />
                 <input className="cf-input" type="email" placeholder="Email" value={form.email} onChange={set('email')} aria-label="Email" autoComplete="email" />
               </div>
               <textarea className="cf-input cf-textarea" rows={3} placeholder="What do you need help with? (website, menus, photos, daily posts…)" value={form.message} onChange={set('message')} aria-label="What do you need help with?" />
@@ -65,7 +69,7 @@ export default function HomeContact() {
               <div className="cf-actions">
                 <Magnetic strength={0.12}>
                   <button className="ti-btn primary" type="submit" disabled={status === 'sending'}>
-                    {status === 'sending' ? 'Sending…' : 'Build my package'}
+                    {status === 'sending' ? 'Sending…' : agency ? 'Send inquiry' : 'Build my package'}
                   </button>
                 </Magnetic>
                 <span className="cf-or">or reach us directly</span>

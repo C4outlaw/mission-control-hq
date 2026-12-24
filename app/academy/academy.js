@@ -172,7 +172,9 @@ function download(i, personal) {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 const pages = {
-  about: `<div class="split"><img src="/assets/profile/myrie.jpg" alt="Myrie O’Neil"><article><div class="eyebrow">MEET YOUR INSTRUCTOR</div><h2>Myrie O’Neil</h2><p>Myrie created The Lost Jamaican to tell Caribbean stories. Here he breaks down the decisions behind a short film, from choosing an opening line to spotting a face that changes between shots.</p><p>Start with something familiar. A market stall, a favourite dish or a family business can teach you more about framing a story than a blank screen.</p>${link("lesson-0-0", "Try the first class →")}</article></div>`,
+  about: `<div class="split"><img src="/assets/profile/myrie.jpg" alt="Myrie O’Neil"><article><div class="eyebrow">MEET YOUR INSTRUCTOR</div><h2>Myrie O’Neil</h2><p>Myrie created The Lost Jamaican to tell Caribbean stories. Here he breaks down the decisions behind a short film, from choosing an opening line to spotting a face that changes between shots.</p><p>Start with something familiar. A market stall, a favourite dish or a family business can teach you more about framing a story than a blank screen.</p><div class="actions">${link("lesson-0-0", "Try the first class →")}<a class="outline" href="/projects">See Myrie’s work</a></div></article></div>
+  <section class="block"><h3>Work with Myrie</h3><p>For a short film or a business website, explore the studio rates or share a project brief.</p><div class="actions"><a class="outline" href="/studio#rates">Studio rates</a><a class="outline" href="/agency#contact">Contact Myrie</a></div>
+  <h3>Follow The Lost Jamaican</h3><div class="actions"><a href="https://www.youtube.com/@Thelostjamaican">YouTube ↗</a><a href="https://www.instagram.com/thelostjamaican876">Instagram ↗</a><a href="https://www.tiktok.com/@thelostjamaican">TikTok ↗</a><a href="https://www.facebook.com/100091255320275">Facebook ↗</a></div></section>`,
   faq:
     "<h2>Help & FAQ</h2>" +
     [

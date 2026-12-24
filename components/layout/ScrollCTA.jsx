@@ -63,7 +63,7 @@ export default function ScrollCTA() {
   };
 
   // The store is a shop, not the agency: no "build something" pitch over the buy path.
-  if (pathname && (pathname.startsWith('/store') || pathname.startsWith('/prompts') || ['/privacy','/returns','/terms','/checkout'].includes(pathname))) return null;
+  if (pathname && (pathname.startsWith('/store') || pathname.startsWith('/prompts') || ['/privacy','/returns','/terms','/checkout','/studio','/projects','/about','/agency'].includes(pathname))) return null;
   if (dismissed) return null;
 
   return (

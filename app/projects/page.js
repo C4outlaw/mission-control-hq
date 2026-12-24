@@ -1,67 +1,48 @@
 import { pageMeta } from '../../lib/seo';
-import Footer from '../../components/layout/Footer';
-import SiteNav from '../../components/layout/SiteNav';
-import ProjectsClient from '../../components/sections/ProjectsClient';
+import StudioShell from '../../components/layout/StudioShell';
+import Showreel from '../studio/Showreel';
 
 export const metadata = pageMeta({
-  title: 'Portfolio',
-  description:
-    'Work for restaurants, bars and local businesses in Daytona Beach and Orlando: websites, brand commercials, daily specials and marketing automation.',
+  title: 'Portfolio | The Lost Jamaican',
+  description: 'Explore Myrie’s Jamaican storytelling, product photography and creator education projects.',
   path: '/projects',
 });
 
 export default function ProjectsPage() {
-  return (
-    <main className="myrie-marketing">
-      <SiteNav />
-      <ProjectsClient />
-      <Footer />
-
-      <style>{`
-        .proj-hero { position: relative; padding: 72px 0 0; overflow: hidden; }
-        .proj-hero-copy { padding: 48px 0 96px; max-width: 980px; }
-        .hero-title { display: flex; flex-direction: column; gap: 8px; margin: 18px 0 22px; }
-        .hero-title .display { font-family: var(--font-editorial), Fraunces, Georgia, serif; font-weight: 500; font-size: clamp(2.4rem, 6.4vw, 5.4rem); color: var(--ink); letter-spacing: -0.04em; line-height: 1.0; }
-        .hero-title .script { font-family: var(--font-editorial), Fraunces, Georgia, serif; font-style: italic; font-weight: 400; color: var(--warm); font-size: clamp(3rem, 8.5vw, 6.4rem); align-self: flex-start; padding: 0 8px; line-height: 0.9; }
-        .accent-italic { font-style: italic; font-weight: 400; color: var(--warm); }
-
-        .block { padding: 60px 0; }
-
-        .featured-project { display: block; text-decoration: none; color: inherit; border-radius: 24px; overflow: hidden; background: var(--bg-card); border: 1px solid var(--line); box-shadow: 0 1px 3px rgba(0,0,0,.04), 0 24px 60px rgba(0,0,0,.06); transition: border-color .25s ease, transform .35s ease; }
-        .featured-project:hover { border-color: var(--line-2); transform: translateY(-2px); }
-        .featured-media { position: relative; aspect-ratio: 16/9; overflow: hidden; background: #f4f6fb; }
-        .featured-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .featured-tag-pill { position: absolute; top: 18px; left: 18px; padding: 6px 14px; border-radius: 999px; background: rgba(10,10,10,0.78); color: #fff; font-family: var(--font-body); font-size: 11px; font-weight: 600; letter-spacing: .18em; backdrop-filter: blur(8px); }
-        .featured-body { padding: 36px 38px 38px; }
-        .featured-body .eyebrow { margin-bottom: 8px; }
-        .feat-title { font-size: clamp(1.8rem, 3.6vw, 2.8rem); color: var(--ink); letter-spacing: -0.025em; margin: 6px 0 14px; line-height: 1.05; font-weight: 500; }
-        .featured-body p { color: var(--muted); line-height: 1.65; font-size: 17px; max-width: 800px; margin: 0 0 22px; }
-        .featured-metrics { display: flex; gap: 36px; flex-wrap: wrap; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 18px; }
-        .featured-metric { display: flex; flex-direction: column; gap: 4px; }
-        .metric-num { font-family: var(--font-editorial), Fraunces, serif; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 500; color: var(--warm); letter-spacing: -0.03em; line-height: 1; }
-        .metric-label { font-size: 11px; color: var(--muted); letter-spacing: 0.18em; text-transform: uppercase; }
-        .link-arrow { color: var(--ink); font-size: 13px; letter-spacing: 0.05em; font-weight: 600; }
-
-        .proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 32px; }
-        .proj-card-link { text-decoration: none; color: inherit; }
-        .proj-card { padding: 0 !important; overflow: hidden; }
-        .proj-thumb { aspect-ratio: 16/10; background-size: cover; background-position: center; }
-        .proj-body { padding: 22px 24px 26px; }
-        .proj-body .eyebrow { margin-bottom: 6px; }
-        .proj-title { font-size: 22px; color: var(--ink); letter-spacing: -0.02em; line-height: 1.1; margin: 6px 0 10px; font-weight: 500; }
-        .proj-body p { color: var(--muted); line-height: 1.55; font-size: 14px; margin: 0 0 14px; }
-
-        .contact-cta { text-align: center; padding: 96px 0 120px; }
-        .contact-cta .lead { max-width: 520px; margin: 16px auto 0; }
-        .cta-actions { margin-top: 32px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-
-        @media (max-width: 920px) {
-          .proj-hero-copy { padding: 36px 0 72px; }
-          .featured-body { padding: 24px 22px 26px; }
-          .featured-metrics { gap: 18px; }
-          .contact-cta { padding: 64px 0 96px; }
-        }
-      `}</style>
-    </main>
-  );
+  return <StudioShell path="/projects">
+    <section className="studio-hero">
+      <div>
+        <p className="studio-eyebrow">THE LOST JAMAICAN · PORTFOLIO</p>
+        <h1>Stories from<br /><em>Jamaica.</em></h1>
+        <p className="studio-intro">Watch how Myrie tells a story through a face, a place or a familiar object. Then try the same approach with a photo of your own.</p>
+        <div className="studio-actions">
+          <a className="studio-primary" href="#films">Explore the films ↓</a>
+          <a className="studio-secondary" href="/academy#course-0">Try the free course →</a>
+        </div>
+      </div>
+      <figure className="work-photo">
+        <img src="/store/shoot/founder-myrie.webp" alt="Myrie seated in The Lost Jamaican studio" />
+        <figcaption>Myrie O’Neil · The Lost Jamaican</figcaption>
+      </figure>
+    </section>
+    <section id="films" className="studio-section">
+      <p className="studio-eyebrow">FILM & CULTURE</p>
+      <h2>Selected shorts</h2>
+      <p className="studio-intro">Choose a film to load its TikTok player or open the original post.</p>
+      <Showreel />
+    </section>
+    <section className="studio-section work-case">
+      <div className="work-pair">
+        <img src="/store/shoot/876-tee/detail-grid.webp" loading="lazy" alt="Close view of the gold 876 print" />
+        <img src="/store/shoot/876-tee/model-grid.webp" loading="lazy" alt="Full view of the 876 shirt on a model" />
+      </div>
+      <div>
+        <p className="studio-eyebrow">PRODUCT STORY · 876</p>
+        <h2>From detail to reveal</h2>
+        <p className="studio-intro">First, the gold lettering catches the light. Pull back and the viewer sees how the shirt fits. In the Academy, you’ll add a third shot that shows the product in use.</p>
+        <div className="studio-actions"><a className="studio-primary" href="/academy#resources">Plan three shots →</a><a className="studio-secondary" href="/store#products">Shop the collection</a></div>
+      </div>
+    </section>
+    <section className="studio-contact"><h2>Have a project in mind?</h2><a className="studio-primary" href="/agency#contact">Talk to Myrie →</a></section>
+  </StudioShell>;
 }
