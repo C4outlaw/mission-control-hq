@@ -10,7 +10,8 @@ export async function POST(req) {
     const stripe = new Stripe(key);
 
     const { addons = [], amount, packId } = await req.json().catch(() => ({}));
-    const pack = packById(packId) || PACKS[0];
+    const pack = packId == null ? PACKS[0] : packById(packId);
+    if (!pack) return Response.json({ error: 'This pack is unavailable.' }, { status: 400 });
     const origin =
       process.env.NEXT_PUBLIC_SITE_URL || req.headers.get('origin') || 'https://myriehq.com';
 
@@ -52,7 +53,7 @@ export async function POST(req) {
       customer_creation: 'always',
       metadata: { addons: picked.join(','), product: 'prompt-pack', packId: pack.id },
       success_url: `${origin}/prompts/thank-you?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}/prompts?cancelled=1`,
+      cancel_url: `${origin}/prompts?cancelled=1&pack=${encodeURIComponent(pack.id)}`,
     });
 
     return Response.json({ url: session.url });

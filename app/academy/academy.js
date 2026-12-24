@@ -1,0 +1,313 @@
+const $ = (s) => document.querySelector(s),
+  main = $("#main"),
+  key = "myrie.academy.public.v1";
+let state = { notes: {}, done: {}, joined: {}, saved: {}, name: "" };
+try {
+  Object.assign(state, JSON.parse(localStorage.getItem(key)));
+} catch {}
+const save = () => {
+  try {
+    localStorage.setItem(key, JSON.stringify(state));
+  } catch {
+    alert("Storage unavailable. Download your notes before leaving.");
+  }
+};
+const esc = (s) =>
+  String(s)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+const link = (url, title, cls = "cta") =>
+  `<a class="${cls}" href="#${url}">${title}</a>`;
+const count = (i) =>
+  courses[i].lessons.filter((_, j) => state.done[i + "-" + j]).length;
+const next = (i) =>
+  Math.max(
+    0,
+    courses[i].lessons.findIndex((_, j) => !state.done[i + "-" + j]),
+  );
+function cards(ids) {
+  return (
+    '<div class="grid">' +
+    ids
+      .map((i) => {
+        const c = courses[i];
+        return `<a class="card" href="#course-${i}"><div class="art ${i === 2 ? "brandArt" : ""}"><img src="${c.image}" alt=""><b>${i === 0 ? c.price : "Coming soon"}</b><span>↗</span></div>
+ <div class="pad"><small>${c.level} &nbsp; • &nbsp; ${c.lessons.length} lessons</small><h3>${c.title}</h3>
+ ${state.joined[i] ? `<progress value="${count(i)}" max="${c.lessons.length}"></progress><small>${count(i)} complete</small>` : `<p>${c.summary}</p>`}</div></a>`;
+      })
+      .join("") +
+    "</div>"
+  );
+}
+function resumePoint() {
+  const id = [state.last?.course, 0, 1, 2].find(
+    (i) =>
+      courses[i] && state.joined[i] && count(i) < courses[i].lessons.length,
+  );
+  if (id === undefined) return null;
+  const recent = state.last?.course === id ? state.last.lesson : undefined;
+  const lesson =
+    Number.isInteger(recent) &&
+    courses[id].lessons[recent] &&
+    !state.done[id + "-" + recent]
+      ? recent
+      : next(id);
+  return {
+    url: "lesson-" + id + "-" + lesson,
+    label: courses[id].title + " · Lesson " + (lesson + 1),
+    title: courses[id].lessons[lesson][0],
+  };
+}
+function home() {
+  const resume = resumePoint();
+  const finished = Object.keys(state.joined).length > 0 && !resume;
+  const action = resume
+    ? link(resume.url, "Resume lesson →")
+    : finished
+      ? link("learning", "View my learning →")
+      : link("lesson-0-0", "Start my free lesson →");
+  return `<section class="hero"><div class="wrap"><div class="eyebrow">THE LOST JAMAICAN PRESENTS</div>
+<h1>Make AI videos<br>worth <em>watching.</em></h1>
+<p>Turn one photo into a three-shot story. Then make a 15-second video on your phone with Myrie O’Neil.</p>
+<div class="actions">${action} ${link("courses", "Browse courses", "plain")}</div>
+<small class="hint">${resume ? esc(resume.label + " · " + resume.title) : finished ? "Review your projects and certificates" : "5 free lessons · No account or credit card needed"}</small>
+<div class="credit"><strong>Myrie O’Neil</strong><small>Founder & instructor</small></div></div></section>
+<section class="wrap block"><div class="line"><h2>Choose your project</h2></div>${cards([0, 1, 2])}</section>
+<section class="wrap split block sample"><div>${storyboard()}</div><div><div class="eyebrow">INSIDE THE FREE COURSE</div><h2>One tee, three shots.</h2><p>Start tight on the gold crest. Pull back to reveal the shirt. Finish with how it fits. Try this sequence with a photo of your own.</p>${link("resources", "Try the free prompt builder →", "outline")}</div></section><section class="wrap block line packs"><div><div class="eyebrow">PROMPT PACKS</div><h2>See how a video was made.</h2><p>Find a video by name and get its prompts from $4.99.</p></div><a class="cta" href="/prompts">Shop prompt packs →</a></section>`;
+}
+function detail(i) {
+  const c = courses[i],
+    joined = state.joined[i];
+  if (i > 0)
+    return `<div class="split"><div><div class="eyebrow">Coming soon · ${c.lessons.length} lessons</div><h2>${c.title}</h2><p>${c.summary}</p><p>Planned price ${c.price}. Enrollment is closed while we finish this course.</p>${link("lesson-0-0", "Try a free lesson →")}</div><img class="${i === 2 ? "crest" : ""}" src="${c.image}" alt=""></div><h3>Course outline</h3>${c.lessons.map(([title], n) => `<div class="row"><b>${n + 1}</b>${title}</div>`).join("")}`;
+  return `<div class="split"><div><div class="eyebrow">${c.level} • ${c.lessons.length} LESSONS</div><h2>${c.title}</h2><p>${c.summary}</p><p>Written lessons with worked examples, practice prompts and instant feedback. Finish with a project and a printable certificate. External AI tools may cost extra.</p>
+ ${joined ? link("lesson-" + i + "-" + next(i), count(i) === c.lessons.length ? "Review course" : "Continue learning →") : `<button class="cta" id="enrol">${i === 0 ? "Start my free lesson" : "Course · " + c.price} →</button>`}
+ ${count(i) === c.lessons.length ? link("certificate-" + i, "View certificate", "outline") : ""}</div><img class="${i === 2 ? "crest" : ""}" src="${c.image}" alt="${["Model in a cream 876 tee", "Myrie in the studio", "The Lost Jamaican gold crest"][i]}"></div>${project(i)}<h3>Course outline</h3>${c.lessons.map(([title], j) => `<a class="row" href="#${joined || i === 0 ? "lesson-" + i + "-" + j : "course-" + i}" ${joined || i === 0 ? "" : "data-enrol"}><b>${state.done[i + "-" + j] ? "✓" : String(j + 1).padStart(2, "0")}</b>${title}<span>→</span></a>`).join("")}`;
+}
+function lesson(i, j) {
+  let c = courses[i],
+    id = i + "-" + j,
+    [title, text, task, prompt] = c.lessons[j];
+  return `<div class="study"><article><div class="eyebrow">LESSON ${j + 1} OF ${c.lessons.length}</div><h2>${title}</h2><p>${text}</p>${demo(i, j)}
+ <section class="box"><small>TRY THIS PROMPT</small><p id="prompt">${prompt}</p><button class="outline" id="copy">Copy prompt</button></section>${checkup(i, j)}<h3>Your assignment</h3><p>${task}</p>
+ <label>Project notes<textarea id="notes" placeholder="My first attempt… My revision… What changed…">${esc(state.notes[id] || "")}</textarea></label><small id="status">Autosaved on this device</small>
+ ${j === c.lessons.length - 1 ? project(i) : ""}<div class="actions"><button class="cta" id="finish">${state.done[id] ? "Continue" : "Mark complete"} →</button><button class="outline" id="download">Download notebook</button></div></article>
+ <aside><h3>${c.title}</h3><progress value="${count(i)}" max="${c.lessons.length}"></progress>${c.lessons.map(([t], n) => link("lesson-" + i + "-" + n, (state.done[i + "-" + n] ? "✓ " : n + 1 + ". ") + t, n === j ? "row gold" : "row")).join("")}</aside></div>`;
+}
+function dashboard() {
+  let ids = [0].filter((i) => state.joined[i]);
+  return `<div class="eyebrow">MY LEARNING</div><h2>${state.name ? "Welcome, " + esc(state.name) : "My learning"}</h2><p>${ids.length} enrolled · ${Object.keys(state.done).length} lessons completed · ${Object.values(state.answers || {}).length} knowledge checks tried</p>${ids.length ? cards(ids) : link("lesson-0-0", "Start the free course →")}
+ ${ids
+   .filter((i) => count(i) === courses[i].lessons.length)
+   .map((i) =>
+     link("certificate-" + i, "Certificate • " + courses[i].title, "row"),
+   )
+   .join(
+     "",
+   )}<p>Progress and notes are private to this browser.</p>${ids.length ? '<button id="reset" class="outline">Clear learning data</button>' : ""}`;
+}
+function resources() {
+  return `<div class="eyebrow">RESOURCES</div><h2>Three-shot prompt builder</h2><p>Fill in the blanks, then copy the brief into your preferred AI tool.</p><div class="study"><form class="box" id="builder">${["Subject", "Location", "Detail to reveal"].map((label, i) => `<label>${label}<input required maxlength="120" value="${["a black Lost Jamaican tee", "a window-lit studio", "the gold crest"][i]}"></label>`).join("")}</form><article><h3>Your prompt</h3><p id="prompt"></p><button class="cta" id="copy">Copy prompt</button></article></div><h3>Free downloads</h3>${courses
+    .slice(0, 1)
+    .map(
+      (c, i) =>
+        `<button class="row" data-kit="${i}">${c.title} · Full workbook <span>↓</span></button>`,
+    )
+    .join("")}`;
+}
+function download(i, personal) {
+  let c = courses[i],
+    a = document.createElement("a");
+  a.download = c.title + (personal ? " - Notes" : " - Workbook") + ".txt";
+  a.href = URL.createObjectURL(
+    new Blob(
+      [
+        "Myrie AI Academy\n" +
+          c.title +
+          "\n" +
+          outcomes[i].join("\n") +
+          "\n\n" +
+          c.lessons
+
+            .map(([t, text, task, p], j) =>
+              [
+                t,
+                text,
+                labs[i][j][0],
+                task,
+                labs[i][j][1],
+                labs[i][j][4],
+                p,
+                personal ? state.notes[i + "-" + j] || "" : "Your notes:",
+              ].join("\n"),
+            )
+            .join("\n\n"),
+      ],
+      { type: "text/plain" },
+    ),
+  );
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+const pages = {
+  about: `<div class="split"><img src="/assets/profile/myrie.jpg" alt="Myrie O’Neil"><article><div class="eyebrow">MEET YOUR INSTRUCTOR</div><h2>Myrie O’Neil</h2><p>Myrie created The Lost Jamaican to tell Caribbean stories. Here he breaks down the decisions behind a short film, from choosing an opening line to spotting a face that changes between shots.</p><p>Start with something familiar. A market stall, a favourite dish or a family business can teach you more about framing a story than a blank screen.</p>${link("lesson-0-0", "Try the first class →")}</article></div>`,
+  faq:
+    "<h2>Help & FAQ</h2>" +
+    [
+      [
+        "Do I need a computer?",
+        "A phone, a text assistant and a mobile editor are enough to start. You can film your own footage if you have no generation credits.",
+      ],
+      [
+        "Will I be charged?",
+        "The five starter lessons and workbook are free. Advanced courses are coming soon. Prompt packs are separate purchases.",
+      ],
+      [
+        "Where are the videos?",
+        "Start with the written lessons, photo examples and exercises. Instructor videos are planned.",
+      ],
+      [
+        "How do I get my certificate?",
+        "Mark every lesson complete and open My learning. Print or save the certificate as PDF. This is a record of self-reported completion, not a professional qualification.",
+      ],
+      [
+        "Can I move my work to another device?",
+        "Use Download notebook in a lesson to keep a text copy. Your enrollment and progress stay in this browser.",
+      ],
+    ]
+      .map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`)
+      .join(""),
+};
+function render() {
+  let [view, x, y] = location.hash.slice(1).split("-"),
+    i = Number(x),
+    j = Number(y),
+    c = Number.isInteger(i) && courses[i],
+    body;
+  if (view === "courses")
+    body =
+      '<div class="eyebrow">COURSE LIBRARY</div><h2>Find your starting point</h2><div class="actions filters">' +
+      ["All", "Starter", "Beginner", "Business"]
+        .map((n, k) =>
+          link("courses-" + k, n, k === (i || 0) ? "cta" : "outline"),
+        )
+        .join("") +
+      "</div>" +
+      cards([1, 2, 3].includes(i) ? [i - 1] : [0, 1, 2]);
+  else if (view === "learning") body = dashboard();
+  else if (view === "resources") body = resources();
+  else if (view === "course" && c) body = detail(i);
+  else if (
+    view === "lesson" &&
+    c &&
+    i === 0 &&
+    Number.isInteger(j) &&
+    c.lessons[j]
+  ) {
+    state.joined[i] = true;
+    state.last = { course: i, lesson: j };
+    save();
+    body = lesson(i, j);
+  } else if (
+    view === "certificate" &&
+    i === 0 &&
+    c &&
+    count(i) === c.lessons.length
+  )
+    body = `<article class="cert"><div class="eyebrow">MYRIE AI ACADEMY</div><h2>Certificate of completion</h2><p>Presented to</p><h2><em>${esc(state.name || "Academy learner")}</em></h2><p>for completing all ${c.lessons.length} lessons of</p><h3>${c.title}</h3><p>Myrie O’Neil · The Lost Jamaican</p><small>SELF-REPORTED COMPLETION</small></article><button id="print" class="cta">Print / Save PDF</button>`;
+  else if (["faq", "about"].includes(view)) body = pages[view];
+  else view = "home";
+  main.innerHTML =
+    view === "home"
+      ? home()
+      : `<section class="wrap block">${link(view === "lesson" ? "course-" + i : "home", view === "lesson" ? "← Course overview" : "← Academy home", "back")}${body}</section>`;
+  document
+    .querySelectorAll("header a")
+    .forEach((a) =>
+      a.classList.toggle(
+        "active",
+        a.hash ===
+          "#" + (["course", "lesson"].includes(view) ? "courses" : view) &&
+          !a.classList.contains("brand"),
+      ),
+    );
+  document.querySelectorAll("[data-enrol],#enrol").forEach(
+    (a) =>
+      (a.onclick = (e) => {
+        e.preventDefault();
+        if (i === 0) location.hash = "lesson-0-0";
+      }),
+  );
+  wireWorkshop(i, j);
+  if ($("#notes")) {
+    $("#notes").oninput = (e) => {
+      state.notes[i + "-" + j] = e.target.value;
+      save();
+    };
+    $("#finish").onclick = () => {
+      state.done[i + "-" + j] = true;
+      save();
+      location.hash =
+        count(i) === c.lessons.length
+          ? "certificate-" + i
+          : "lesson-" + i + "-" + (j + 1 < c.lessons.length ? j + 1 : next(i));
+    };
+    $("#download").onclick = () => download(i, true);
+  }
+  if ($("#builder")) {
+    const build = () => {
+      const [s, l, d] = Array.from(
+        document.querySelectorAll("#builder input"),
+        (el) => el.value.trim(),
+      );
+      $("#prompt").textContent =
+        `Plan a 15-second vertical video about ${s} at ${l}. Open with a close-up, use a wide shot to establish the location, and finish with ${d}. Give each shot five seconds. Include one camera direction and one short spoken line per shot. Keep the subject and light consistent.`;
+    };
+    $("#builder").oninput = build;
+    $("#builder").onsubmit = (e) => e.preventDefault();
+    build();
+  }
+  if ($("#copy"))
+    $("#copy").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText($("#prompt").textContent);
+        $("#copy").textContent = "Copied ✓";
+        setTimeout(() => {
+          if ($("#copy")) $("#copy").textContent = "Copy prompt";
+        }, 1600);
+      } catch {
+        $("#copy").textContent = "Select the prompt and copy manually";
+      }
+    };
+  document
+    .querySelectorAll("[data-kit]")
+    .forEach((b) => (b.onclick = () => download(+b.dataset.kit, false)));
+  if ($("#reset"))
+    $("#reset").onclick = () => {
+      if (confirm("Remove all local Academy progress and notes?")) {
+        localStorage.removeItem(key);
+        location.reload();
+      }
+    };
+  if ($("#print")) {
+    const name = document.createElement("button");
+    name.className = "outline editName";
+    name.textContent = "Edit certificate name";
+    $("#print").after(name);
+    name.onclick = () => {
+      const value = window.prompt("Name for your certificate", state.name);
+      if (value?.trim()) {
+        state.name = value.trim().slice(0, 45);
+        save();
+        render();
+      }
+    };
+    $("#print").onclick = () => window.print();
+  }
+  window.scrollTo(0, 0);
+  main.focus({ preventScroll: true });
+}
+window.addEventListener("hashchange", render);
+render();

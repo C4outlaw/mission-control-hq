@@ -2,12 +2,12 @@
 import { useEffect, useState } from 'react';
 import ThemeToggle from './ThemeToggle';
 import LanguageToggle from './LanguageToggle';
-import { useT } from '../../lib/i18n';
+
 
 export default function SiteNav({ links }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const { t } = useT();
+
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -27,14 +27,11 @@ export default function SiteNav({ links }) {
   }, [menuOpen]);
 
   const items = links || [
-    { href: '/studio', label: 'Studio & Rates' },
-    { href: '/agency#showcase',  label: t('nav.work') },
-    { href: '/agency#try-app',   label: t('nav.magic_menu') },
-    { href: '/agency#bundle',    label: t('nav.services') },
-    { href: '/store',      label: 'THE STORE', className: 'nav-store' },
-    { href: '/prompts',    label: 'Prompt Packs' },
-    { href: '/projects',   label: t('nav.portfolio') },
-    { href: '/about',      label: t('nav.about') },
+    { href: '/academy#courses', label: 'Courses' },
+    { href: '/prompts', label: 'Prompt packs' },
+    { href: '/academy#resources', label: 'Free tools' },
+    { href: '/academy#about', label: 'About Myrie' },
+    { href: '/store', label: 'Merch' },
   ];
 
   return (
@@ -54,12 +51,12 @@ export default function SiteNav({ links }) {
         </nav>
 
         <div className="site-nav-actions">
-          {/* Phones hide the link row, so the store needs its own button in the bar. */}
-          <a className="site-nav-shop" href="/store" onClick={() => setMenuOpen(false)}>Shop</a>
+          {/* Phones hide the link row, so the Academy needs its own button in the bar. */}
+          <a className="site-nav-shop" href="/academy" onClick={() => setMenuOpen(false)}>Academy</a>
           <LanguageToggle />
           <ThemeToggle />
-          <a className="site-nav-cta" href="/agency#contact" onClick={() => setMenuOpen(false)}>
-            <span>{t('nav.book_call')}</span>
+          <a className="site-nav-cta" href="/academy#learning" onClick={() => setMenuOpen(false)}>
+            <span>My learning</span>
             <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
           </a>
           <button
@@ -77,12 +74,12 @@ export default function SiteNav({ links }) {
       {/* Mobile drawer */}
       <div className={`site-nav-drawer${menuOpen ? ' is-open' : ''}`} role="dialog" aria-modal="true" aria-hidden={!menuOpen}>
         <nav className="site-nav-drawer-links" aria-label="Mobile navigation">
-          {[...items].sort((a, b) => (b.href === '/store') - (a.href === '/store')).map((item) => (
+          {items.map((item) => (
             <a key={item.href} href={item.href} className={item.className} onClick={() => setMenuOpen(false)}>{item.label}</a>
           ))}
         </nav>
-        <a className="site-nav-drawer-cta" href="/agency#contact" onClick={() => setMenuOpen(false)}>
-          {t('nav.book_call')} →
+        <a className="site-nav-drawer-cta" href="/academy#learning" onClick={() => setMenuOpen(false)}>
+          My learning →
         </a>
       </div>
     </header>

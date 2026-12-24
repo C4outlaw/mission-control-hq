@@ -5,16 +5,16 @@ import { useT } from '../../lib/i18n';
 export default function Footer() {
   const { t } = useT();
   const services = [
-    { label: t('footer.svc_websites'), href: '/restaurant-web-design-daytona' },
-    { label: t('footer.svc_seo_d'),    href: '/local-seo-orlando' },
-    { label: t('footer.svc_dayt'),     href: '/daytona-beach-marketing-agency' },
-    { label: t('footer.svc_orl'),      href: '/orlando-marketing-agency' },
-    { label: t('footer.svc_mm'),       href: '/magic-menu' },
+    { label: 'Courses', href: '/academy#courses' },
+    { label: 'Prompt packs', href: '/prompts' },
+    { label: 'Free tools', href: '/academy#resources' },
+    { label: 'My learning', href: '/academy#learning' },
   ];
   const work = [
-    { label: t('footer.work_brand'), href: '/projects/beach-bucket-design' },
-    { label: t('footer.work_full'),  href: '/projects' },
-    { label: t('footer.work_mm'),    href: '/agency#try-app' },
+    { label: 'Merch', href: '/store' },
+    { label: 'Studio & rates', href: '/studio' },
+    { label: 'Portfolio', href: '/projects' },
+    { label: 'Agency', href: '/agency' },
   ];
   const socials = [
     {
@@ -34,10 +34,11 @@ export default function Footer() {
     },
   ];
   const company = [
-    { label: t('footer.co_about'),    href: '/about' },
-    { label: t('footer.co_services'), href: '/agency#bundle' },
-    { label: t('footer.co_work'),     href: '/agency#showcase' },
-    { label: t('footer.co_contact'),  href: '/agency#contact' },
+    { label: 'About Myrie', href: '/academy#about' },
+    { label: 'Help & FAQ', href: '/academy#faq' },
+    { label: 'Privacy', href: '/privacy' },
+    { label: 'Terms', href: '/terms' },
+    { label: 'Returns', href: '/returns' },
   ];
   return (
     <footer className="ti-footer">
@@ -50,7 +51,7 @@ export default function Footer() {
               <span className="ti-myrie">Myrie</span><span className="ti-hq">HQ</span>
             </span>
           </a>
-          <p className="ti-foot-tag">{t('footer.tag')}</p>
+          <p className="ti-foot-tag">Learn AI storytelling with The Lost Jamaican.</p>
           <div className="ti-foot-social">
             {socials.map(s => (
               <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} title={s.label}>
@@ -63,12 +64,12 @@ export default function Footer() {
         </Reveal>
 
         <Reveal className="ti-foot-col">
-          <h2 className="foot-h">{t('footer.h_services')}</h2>
+          <h2 className="foot-h">Academy</h2>
           <ul>{services.map(s => <li key={s.label}><a href={s.href}>{s.label}</a></li>)}</ul>
         </Reveal>
 
         <Reveal className="ti-foot-col" delay={0.05}>
-          <h2 className="foot-h">{t('footer.h_work')}</h2>
+          <h2 className="foot-h">More from Myrie</h2>
           <ul>{work.map(s => <li key={s.label}><a href={s.href}>{s.label}</a></li>)}</ul>
         </Reveal>
 

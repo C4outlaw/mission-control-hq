@@ -49,7 +49,7 @@ export default function LunaAssistant() {
   }
 
   // Luna is the agency's assistant — she stays off the store's buy path.
-  if (pathname && pathname.startsWith('/store')) return null;
+  if (pathname && (pathname.startsWith('/store') || pathname.startsWith('/prompts'))) return null;
 
   return (
     <aside className={styles.root} aria-label="MyrieHQ assistant">

@@ -1,0 +1,176 @@
+.packShop {
+  min-height: 100vh;
+  background: #0b0d10;
+  color: #faf9f5;
+  text-shadow: none;
+  font:
+    16px/1.55 "Segoe UI",
+    Arial,
+    sans-serif;
+  padding-bottom: 70px;
+}
+.packShop :is(header, main) {
+  width: min(90%, 1190px);
+  margin: auto;
+}
+.packShop header,
+.packShop nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  font-size: 15px;
+}
+.packShop header {
+  min-height: 82px;
+  border-bottom: 1px solid #303338;
+  margin-bottom: 52px;
+}
+.packShop .brand {
+  font-size: 23px;
+  letter-spacing: -1px;
+  font-weight: 700;
+}
+.packShop .brand strong {
+  font-weight: 400;
+}
+.packShop a {
+  color: inherit;
+  text-decoration: none;
+}
+.packShop :is(a:hover, b, small, [aria-current]) {
+  color: #ffca45;
+}
+.packShop small {
+  letter-spacing: 1.4px;
+  font-weight: 700;
+}
+.packShop h1 {
+  font-size: clamp(36px, 5vw, 68px);
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+  margin: 15px 0;
+}
+.packShop h2 {
+  font-size: 24px;
+  line-height: 1.1;
+  margin: 10px 0;
+}
+.packShop :is(p, li) {
+  color: #c7cbd1;
+  max-width: 62ch;
+}
+.packShop :is(input, button, form, .product) {
+  font: inherit;
+  color: inherit;
+  background: #16191e;
+  border: 1px solid #383e48;
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+.packShop button,
+.packShop summary {
+  cursor: pointer;
+}
+.packShop .search {
+  width: min(100%, 540px);
+  margin: 16px 0 30px;
+}
+.packShop .packGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 20px;
+}
+.packShop .product {
+  display: block;
+  padding: 10px;
+  max-width: 500px;
+}
+.packShop .product div { padding: 12px 6px; }
+.packShop .product img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3/4;
+  border-radius: 6px;
+  object-fit: contain;
+}
+.packShop .product:hover {
+  border-color: #ffca45;
+}
+.packShop .purchase {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  gap: 6%;
+  margin-top: 36px;
+}
+.packShop .purchase img {
+  width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+}
+.packShop form {
+  margin: 20px 0;
+  padding: 22px;
+}
+.packShop input[type="number"] {
+  display: block;
+  background: #0b0d10;
+  width: 100%;
+  margin: 12px 0;
+}
+.packShop input[type="checkbox"] {
+  accent-color: #ffca45;
+  margin-right: 9px;
+}
+.packShop details {
+  padding: 12px 0;
+}
+.packShop label {
+  display: block;
+  margin: 12px 0;
+  font-weight: 600;
+}
+.packShop form p {
+  font-size: 14px;
+  font-weight: 400;
+}
+.packShop .buy {
+  background: #ffca45;
+  color: #101216;
+  font-weight: bold;
+  width: 100%;
+  margin-top: 10px;
+}
+.packShop button:disabled {
+  opacity: 0.65;
+}
+@media (max-width: 900px) {
+  .packShop header {
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 15px 0;
+    margin-bottom: 28px;
+  }
+  .packShop nav {
+    order: 3;
+    width: 100%;
+    font-size: clamp(10px, 3vw, 14px);
+    gap: 3px;
+  }
+  .packShop .brand {
+    font-size: 18px;
+  }
+  .packShop .purchase {
+    display: block;
+  }
+  .packShop .purchase img {
+    max-height: 260px;
+    margin-bottom: 18px;
+  }
+  .packShop .packGrid {
+    gap: 12px;
+  }
+  .packShop h2 {
+    font-size: 20px;
+  }
+}
