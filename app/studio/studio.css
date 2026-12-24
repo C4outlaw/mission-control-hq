@@ -127,3 +127,19 @@
 }
 .studio-site .work-photo img[src="/store/hero-poster.webp"] {aspect-ratio:16/10}
 .studio-site .studio-film-copy {overflow-wrap:anywhere}
+
+/* 2026-12-24: film cards as title posters (were empty dark boxes) */
+.studio-main .studio-films { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.studio-main .studio-film { transition: transform .25s ease-out, border-color .25s ease-out; }
+.studio-main .studio-film:hover { transform: translateY(-4px); border-color: #ffca45; }
+.studio-main .studio-play { cursor: pointer; text-decoration: none; padding: 0 22px; text-align: center; overflow: hidden;
+  background: radial-gradient(120% 70% at 50% 0%, #3a2f12 0%, #17191e 55%, #0b0d10 100%); }
+.studio-main .studio-play::before { content: ""; position: absolute; inset: 14px; border: 1px solid #ffca4533; border-radius: 8px; pointer-events: none; }
+.studio-main .studio-play::after { content: "THE LOST JAMAICAN"; position: absolute; bottom: 30px; left: 0; right: 0; font-size: 10px; letter-spacing: .28em; color: #ffca45; font-weight: 800; }
+.studio-main .studio-play strong { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; font-size: clamp(30px, 2.6vw, 40px); line-height: 1.05; color: #faf9f5; }
+.studio-main .studio-film-number { color: #ffca45; font-weight: 800; left: 30px; top: 30px; }
+.studio-main .studio-play-icon { background: #ffca45; color: #111317; border: 0; width: 58px; height: 58px; font-size: 20px; transition: transform .2s ease-out; }
+.studio-main .studio-play:hover .studio-play-icon { transform: scale(1.08); }
+@media (max-width: 1100px) { .studio-main .studio-films { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .studio-main .studio-films { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .studio-main .studio-film, .studio-main .studio-play-icon { transition: none; } .studio-main .studio-film:hover { transform: none; } }

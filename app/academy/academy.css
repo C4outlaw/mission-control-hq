@@ -785,3 +785,20 @@ h1.about-name { font-size: clamp(38px, 5vw, 60px); margin: 0 0 18px; }
 .about-social { gap: 10px 20px; }
 .about-social a { color: #ffca45; font-weight: 600; text-decoration: none; }
 @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
+
+/* Home upgrade (2026-12-24): proof strip, how it works, instructor */
+.proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; padding-top: 34px; padding-bottom: 30px; border-bottom: 1px solid #23272e; text-align: center; }
+.proof div { padding: 6px 12px; border-left: 1px solid #23272e; }
+.proof div:first-child { border-left: 0; }
+.proof b { display: block; font-size: clamp(34px, 5vw, 60px); font-weight: 600; letter-spacing: -.05em; color: #ffca45; font-variant-numeric: tabular-nums; line-height: 1.05; }
+.proof span { display: block; margin-top: 6px; color: #c7cbd1; font-size: 15px; }
+.proof small { grid-column: 1 / -1; margin-top: 20px; color: #8f959e; font-size: 12px; }
+.how ol { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.how li { background: #15181d; border: 1px solid #2b3038; border-radius: 14px; padding: 28px; transition: border-color .25s ease-out, transform .25s ease-out; }
+.how li:hover { border-color: #ffca45; transform: translateY(-3px); }
+.how li b { color: #ffca45; font-size: 13px; letter-spacing: .16em; }
+.how li h3 { font-size: 24px; margin: 14px 0 10px; }
+.how li p { color: #c7cbd1; line-height: 1.6; margin: 0; }
+.teach img { border-radius: 16px; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+@media (max-width: 860px) { .how ol { grid-template-columns: 1fr; } .proof b { font-size: 30px; } .proof span { font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { .how li { transition: none; } .how li:hover { transform: none; } }
