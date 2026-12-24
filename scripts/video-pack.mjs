@@ -13,6 +13,7 @@ function audit(){
   check(!ids.has(p.id),'Duplicate ID '+p.id);ids.add(p.id);
   check(fs.statSync('public'+p.cover).size>1000,'Missing cover '+p.id);
   check(fs.statSync('packs-enc/'+p.file+'.enc').size>28,'Missing paid file '+p.id);
+  if(p.practice) check(fs.statSync('packs-enc/'+p.practice+'.enc').size>28,'Missing practice file '+p.id);
   console.log(p.subject,BASE.minAmount/100,shop(p.id))
  }
 }

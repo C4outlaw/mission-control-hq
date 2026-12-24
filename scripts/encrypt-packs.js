@@ -7,8 +7,8 @@ const path = require('path');
 const crypto = require('crypto');
 
 const root = path.join(__dirname, '..');
-const env = fs.readFileSync(path.join(root, '.env.local'), 'utf8');
-const secret = (env.match(/^PROMPT_PACK_SECRET=(.*)$/m) || [])[1]?.trim();
+const env = process.env.PROMPT_PACK_SECRET ? '' : fs.readFileSync(path.join(root, '.env.local'), 'utf8');
+const secret = process.env.PROMPT_PACK_SECRET || (env.match(/^PROMPT_PACK_SECRET=(.*)$/m) || [])[1]?.trim();
 if (!secret) throw new Error('PROMPT_PACK_SECRET missing from .env.local');
 const key = crypto.createHash('sha256').update('pack-file:' + secret).digest();
 

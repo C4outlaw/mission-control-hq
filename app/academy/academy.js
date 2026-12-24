@@ -1,7 +1,7 @@
 const $ = (s) => document.querySelector(s),
   main = $("#main"),
   key = "myrie.academy.public.v1";
-let state = { notes: {}, done: {}, joined: {}, saved: {}, name: "" };
+let state = { fields: {}, notes: {}, done: {}, joined: {}, saved: {}, name: "" };
 try {
   Object.assign(state, JSON.parse(localStorage.getItem(key)));
 } catch {}
@@ -70,7 +70,7 @@ function home() {
       : link("lesson-0-0", "Start my free lesson →");
   return `<section class="hero"><div class="wrap"><div class="eyebrow">THE LOST JAMAICAN PRESENTS</div>
 <h1>Make AI videos<br>worth <em>watching.</em></h1>
-<p>Turn one photo into a three-shot story. Then make a 15-second video on your phone with Myrie O’Neil.</p>
+<p>Plan a 15-second story in three shots using one photo on your phone with Myrie O’Neil.</p>
 <div class="actions">${action} ${link("courses", "Browse courses", "plain")}</div>
 <small class="hint">${resume ? esc(resume.label + " · " + resume.title) : finished ? "Review your projects and certificates" : "5 free lessons · No account or credit card needed"}</small>
 <div class="credit"><strong>Myrie O’Neil</strong><small>Founder & instructor</small></div></div></section>
@@ -86,12 +86,32 @@ function detail(i) {
  ${joined ? link("lesson-" + i + "-" + next(i), count(i) === c.lessons.length ? "Review course" : "Continue learning →") : `<button class="cta" id="enrol">${i === 0 ? "Start my free lesson" : "Course · " + c.price} →</button>`}
  ${count(i) === c.lessons.length ? link("certificate-" + i, "View certificate", "outline") : ""}</div><img class="${i === 2 ? "crest" : ""}" src="${c.image}" alt="${["Model in a cream 876 tee", "Myrie in the studio", "The Lost Jamaican gold crest"][i]}"></div>${project(i)}<h3>Course outline</h3>${c.lessons.map(([title], j) => `<a class="row" href="#${joined || i === 0 ? "lesson-" + i + "-" + j : "course-" + i}" ${joined || i === 0 ? "" : "data-enrol"}><b>${state.done[i + "-" + j] ? "✓" : String(j + 1).padStart(2, "0")}</b>${title}<span>→</span></a>`).join("")}`;
 }
+const examples = [
+  ["a black T-shirt with a gold crest on the left chest", "people choosing their first shirt"],
+  ["the gold crest on a black tee"],
+  ["Look closer at the gold crest", "one black T-shirt, a hanger and a doorway"],
+  ["This handmade silk tee has a gold crest.", "I see a black shirt with a gold crest. The label is hidden."],
+  ["0–5s crest detail, 5–10s shirt on hanger, 10–15s shirt worn outdoors"]
+];
+function filledPrompt(j) {
+  let n = 0;
+  return courses[0].lessons[j][3].replace(/\[([^\]]+)\]/g, () => {
+    const k = n++;
+    return (state.fields[j + "-" + k] ?? examples[j][k]).trim();
+  });
+}
+function practiceFields(j, prompt) {
+  return [...prompt.matchAll(/\[([^\]]+)\]/g)].map((m,k) =>
+    '<label>' + esc(m[1]) + '<input required maxlength="800" data-field="' + k +
+    '" value="' + esc(state.fields[j + "-" + k] ?? examples[j][k]) + '"></label>'
+  ).join("");
+}
 function lesson(i, j) {
   let c = courses[i],
     id = i + "-" + j,
     [title, text, task, prompt] = c.lessons[j];
   return `<div class="study"><article><div class="eyebrow">LESSON ${j + 1} OF ${c.lessons.length}</div><h2>${title}</h2><p>${text}</p>${demo(i, j)}
- <section class="box"><small>TRY THIS PROMPT</small><p id="prompt">${prompt}</p><button class="outline" id="copy">Copy prompt</button></section>${checkup(i, j)}<h3>Your assignment</h3><p>${task}</p>
+ <section class="box"><small>TRY THIS PROMPT</small><p>Try this example or enter your own details. Copy the result into a text assistant, then check the answer against the lesson.</p>${practiceFields(j,prompt)}<p id="prompt" aria-live="polite">${esc(filledPrompt(j))}</p><button class="outline" id="copy">Copy prompt</button>${j === 1 ? '<label>Check your two lines<textarea id="hooks" maxlength="600" placeholder="Paste one opening per line"></textarea></label><small id="counts" role="status">Aim for eight words or fewer per line.</small>' : ""}</section>${checkup(i, j)}<h3>Your assignment</h3><p>${task}</p>
  <label>Project notes<textarea id="notes" placeholder="My first attempt… My revision… What changed…">${esc(state.notes[id] || "")}</textarea></label><small id="status">Autosaved on this device</small>
  ${j === c.lessons.length - 1 ? project(i) : ""}<div class="actions"><button class="cta" id="finish">${state.done[id] ? "Continue" : "Mark complete"} →</button><button class="outline" id="download">Download notebook</button></div></article>
  <aside><h3>${c.title}</h3><progress value="${count(i)}" max="${c.lessons.length}"></progress>${c.lessons.map(([t], n) => link("lesson-" + i + "-" + n, (state.done[i + "-" + n] ? "✓ " : n + 1 + ". ") + t, n === j ? "row gold" : "row")).join("")}</aside></div>`;
@@ -109,7 +129,7 @@ function dashboard() {
    )}<p>Progress and notes are private to this browser.</p>${ids.length ? '<button id="reset" class="outline">Clear learning data</button>' : ""}`;
 }
 function resources() {
-  return `<div class="eyebrow">RESOURCES</div><h2>Three-shot prompt builder</h2><p>Fill in the blanks, then copy the brief into your preferred AI tool.</p><div class="study"><form class="box" id="builder">${["Subject", "Location", "Detail to reveal"].map((label, i) => `<label>${label}<input required maxlength="120" value="${["a black Lost Jamaican tee", "a window-lit studio", "the gold crest"][i]}"></label>`).join("")}</form><article><h3>Your prompt</h3><p id="prompt"></p><button class="cta" id="copy">Copy prompt</button></article></div><h3>Free downloads</h3>${courses
+  return `<div class="eyebrow">RESOURCES</div><h2>Three-shot prompt builder</h2><p>Fill in the blanks, then copy the brief into your preferred AI tool.</p><div class="study"><form class="box" id="builder">${["Subject", "Location", "Detail to reveal"].map((label, i) => `<label>${label}<input required maxlength="120" value="${["a black Lost Jamaican tee", "a window-lit studio", "the gold crest"][i]}"></label>`).join("")}</form><article><h3>Your prompt</h3><p id="prompt"></p><button class="cta" id="copy">Copy prompt</button></article></div><h3>Check your answer</h3><p>Look for three five-second shots. Can you see the detail before the reveal? Does the subject stay the same? If an extra prop appears, ask for only that shot to be rewritten with the items you listed.</p><div class="actions"><a class="outline" href="#lesson-0-2">Practice the three shots →</a><a href="/prompts" class="plain">Browse prompt packs →</a></div><h3>Free downloads</h3>${courses
     .slice(0, 1)
     .map(
       (c, i) =>
@@ -139,7 +159,7 @@ function download(i, personal) {
                 task,
                 labs[i][j][1],
                 labs[i][j][4],
-                p,
+                personal ? filledPrompt(j) + (j === 1 && state.hooks ? "\n" + state.hooks : "") : p,
                 personal ? state.notes[i + "-" + j] || "" : "Your notes:",
               ].join("\n"),
             )
@@ -163,6 +183,10 @@ const pages = {
       [
         "Will I be charged?",
         "The five starter lessons and workbook are free. Advanced courses are coming soon. Prompt packs are separate purchases.",
+      ],
+      [
+        "How do I start a prompt pack?",
+        "Save the files in your receipt within 72 hours. Extract ZIP files and open the PRACTICE file as plain text. Paste the example into a text assistant, check the answer and replace the example with your own material. For an expired link, reply to the receipt."
       ],
       [
         "Where are the videos?",
@@ -241,7 +265,32 @@ function render() {
       }),
   );
   wireWorkshop(i, j);
+  if ($("#hooks")) {
+    const hooks = $("#hooks");
+    hooks.value = state.hooks || "";
+    function countLines() {
+      const lines = hooks.value.split(/\r?\n/).map(line => line.replace(/^\s*(?:\d+[.)]|[-*•])\s+/, "").trim()).filter(Boolean);
+      const counts = lines.map(line => line.split(/\s+/).length);
+      $("#counts").textContent = counts.length === 2
+        ? counts.map((n,k) => "Line " + (k+1) + " · " + n + " words · " + (n <= 8 ? "within limit" : "trim " + (n-8))).join(" / ")
+        : "Paste two lines, one opening per line. Aim for eight words or fewer.";
+    }
+    hooks.oninput = () => { state.hooks = hooks.value; save(); countLines(); };
+    countLines();
+  }
   if ($("#notes")) {
+    const fields = [...document.querySelectorAll("[data-field]")];
+    function refresh() {
+      const valid = fields.every(el => el.value.trim());
+      $("#copy").disabled = !valid;
+      $("#prompt").textContent = valid ? filledPrompt(j) : "Fill in each field to build your prompt.";
+    }
+    fields.forEach(el => el.oninput = () => {
+      state.fields[j + "-" + el.dataset.field] = el.value;
+      refresh();
+      save();
+    });
+    refresh();
     $("#notes").oninput = (e) => {
       state.notes[i + "-" + j] = e.target.value;
       save();
@@ -262,8 +311,9 @@ function render() {
         document.querySelectorAll("#builder input"),
         (el) => el.value.trim(),
       );
-      $("#prompt").textContent =
-        `Plan a 15-second vertical video about ${s} at ${l}. Open with a close-up, use a wide shot to establish the location, and finish with ${d}. Give each shot five seconds. Include one camera direction and one short spoken line per shot. Keep the subject and light consistent.`;
+      $("#copy").disabled = !(s && l && d);
+      $("#prompt").textContent = $("#copy").disabled ? "Fill in all three fields to build your prompt." :
+        `Plan a 15-second vertical video about ${s} at ${l}. Open on ${d}, widen to reveal the subject, then finish with one visible action. Give each shot five seconds. Include one camera direction and one short spoken line per shot. Keep the subject and light consistent.`;
     };
     $("#builder").oninput = build;
     $("#builder").onsubmit = (e) => e.preventDefault();

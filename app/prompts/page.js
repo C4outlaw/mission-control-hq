@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
-import { PACKS, ADDONS, BASE } from "../../lib/prompt-packs";
+import { PACKS, availableExtras, BASE } from "../../lib/prompt-packs";
 import "./packs.css";
 
 const money = (cents) => "$" + (cents / 100).toFixed(2);
@@ -38,7 +38,7 @@ export default function PromptsPage() {
   const cents = Math.round(Number(amount) * 100);
   const total =
     cents +
-    ADDONS.reduce((n, a) => n + (picked.includes(a.id) ? a.price : 0), 0);
+    (pack ? availableExtras(pack) : []).reduce((n, a) => n + (picked.includes(a.id) ? a.price : 0), 0);
   function choose(e, id) {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
@@ -106,6 +106,7 @@ export default function PromptsPage() {
               {money(BASE.minAmount)} USD. After payment, we email a private
               download link.
             </p>
+            <a className="trial" href="/academy#resources">New to prompts? Try a free example →</a>
             {selected && (
               <p role="alert">
                 That pack is unavailable. Choose an available pack below.
@@ -127,7 +128,7 @@ export default function PromptsPage() {
                   href={productUrl(p.id)}
                   onClick={(e) => choose(e, p.id)}
                 >
-                  <img src={p.cover} alt="" loading="lazy" />
+                  <img src={p.cover} alt="" width="1080" height="1440" loading="lazy" />
                   <div>
                     <small>{p.metric || p.shots + " shots"}</small>
                     <h2>{p.subject}</h2>
@@ -157,6 +158,7 @@ export default function PromptsPage() {
                 <small>THE LOST JAMAICAN · DIGITAL DOWNLOAD</small>
                 <h1>{pack.subject}</h1>
                 <p>{pack.blurb}</p>
+                {pack.practice && <p><b>Start here</b> · Includes a copyable text exercise, an example to try and a checklist for reviewing the result. AI tools and credits are separate.</p>}
                 {pack.includes && (
                   <ul>
                     {pack.includes.map((item) => (
@@ -164,7 +166,7 @@ export default function PromptsPage() {
                     ))}
                   </ul>
                 )}
-                <button onClick={share}>Copy pack link</button>{" "}
+                <a className="trial" href="/academy#resources">Try the free prompt builder →</a><button onClick={share}>Copy pack link</button>{" "}
                 <span role="status">{copied}</span>
                 <form onSubmit={buy}>
                   <label>
@@ -182,7 +184,7 @@ export default function PromptsPage() {
                     <summary>
                       Optional extras · {picked.length} selected
                     </summary>
-                    {ADDONS.map((a) => (
+                    {availableExtras(pack).map((a) => (
                       <label key={a.id}>
                         <input
                           type="checkbox"
@@ -209,7 +211,7 @@ export default function PromptsPage() {
                   {error && <p role="alert">{error}</p>}
                   <p>
                     Stripe checkout · Your download link arrives by email after
-                    payment. The base price covers your own channels.
+                    payment. Links last 72 hours. {pack.commercialIncluded ? "Commercial content is covered under the included pack terms." : "The base price covers your own channels."}
                   </p>
                 </form>
                 <p>

@@ -10,7 +10,7 @@ const courses = [
         "Start with one photo",
         "Pick a photo you took. Look for one clear subject and a detail that a stranger might miss. A white 876 shirt tells us more when we see the number up close. Write what you can see before you ask AI to interpret it.",
         "Describe your photo in one sentence. Add a person you want to reach and what you want them to notice.",
-        "My photo shows [subject]. Help me find three details that would interest [audience]. Ask about anything you cannot see."
+        "My photo shows [subject]. List only visible details from my description that could interest [audience]. Ask one question about what you cannot see. Do not guess the material or origin."
       ],
       [
         "Give AI a clear brief",
@@ -26,7 +26,7 @@ const courses = [
       ],
       [
         "Catch an invented detail",
-        "Compare your AI draft to what you can actually see. Underline every claim about people, places, materials or origins. Make a second list of what needs confirmation. Rewrite the caption using only the first list.",
+        "Compare your AI draft to what you can actually see. Underline every claim about people, places, materials or origins. Make a second list of what needs confirmation. Rewrite the caption using only confirmed observations.",
         "Save the original line, your correction and the evidence for the change.",
         "Separate visible details from assumptions in [draft] using only [observations]. Rewrite each unsupported claim as a question for me."
       ],

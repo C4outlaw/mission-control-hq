@@ -268,7 +268,7 @@ export async function POST(req) {
 
   // One signed link per file so each download stands alone.
   const pack = packById(session.metadata?.packId) || PACKS[0];
-  const files = [pack.file, ...addons.map((id) => byId(id)?.file).filter(Boolean)];
+  const files = [pack.file, pack.practice, ...addons.map((id) => byId(id)?.file)].filter(Boolean);
   const links = files.map((file) => ({
     file,
     url: `${origin}/api/download?t=${encodeURIComponent(signGrant({ sid: session.id, file, email }))}`,
@@ -284,7 +284,7 @@ export async function POST(req) {
     const rows = links
       .map(
         (l) =>
-          `<p><a href="${l.url}" style="background:#1b52d6;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;display:inline-block">Download ${l.file.replace(/\.(pdf|zip)$/i, '').replace(/-/g, ' ')}</a></p>`
+          `<p><a href="${l.url}" style="background:#1b52d6;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;display:inline-block">Download ${l.file.replace(/\.(pdf|zip|md)$/i, '').replace(/-/g, ' ')}</a></p>`
       )
       .join('');
     await transport.sendMail({
@@ -293,6 +293,7 @@ export async function POST(req) {
       subject: 'Your MyrieHQ Prompt Pack download',
       html: `<p>Thanks — here ${links.length > 1 ? 'are your downloads' : 'is your download'}.</p>
 ${rows}
+${pack.practice ? '<p>Open the PRACTICE file in a text editor. Try the exercise in a text assistant, check the result, then open the main pack. <a href="https://www.myriehq.com/academy#resources">Free prompt builder</a></p>' : ""}
 <p style="color:#666;font-size:13px">These links work for 72 hours. Reply to this email if one expires and we'll reissue it.</p>`,
     });
   } catch (err) {

@@ -782,3 +782,7 @@ footer small {
     font-size: 10px;
   }
 }
+
+button:disabled {opacity:.55;cursor:not-allowed}
+#prompt {overflow-wrap:anywhere}
+.box label {display:block;margin-top:14px}

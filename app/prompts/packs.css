@@ -90,6 +90,7 @@
 .packShop .product img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 3/4;
   border-radius: 6px;
   object-fit: contain;
@@ -174,3 +175,6 @@
     font-size: 20px;
   }
 }
+
+.packShop .trial {display:block;width:fit-content;color:#ffca45;margin:16px 0;font-weight:600}
+.packShop .trial:hover {text-decoration:underline}

@@ -38,7 +38,8 @@ export async function GET(req) {
   } catch {
     return new Response('Download temporarily unavailable.', { status: 500 });
   }
-  const type = name.endsWith('.pdf')
+  const practice = name.endsWith('-PRACTICE.md');
+  const type = practice ? 'text/plain; charset=utf-8' : name.endsWith('.pdf')
     ? 'application/pdf'
     : name.endsWith('.md')
       ? 'text/markdown; charset=utf-8'
@@ -48,7 +49,7 @@ export async function GET(req) {
   return new Response(buf, {
     headers: {
       'Content-Type': type,
-      'Content-Disposition': `attachment; filename="${name}"`,
+      'Content-Disposition': `attachment; filename="${practice ? name.slice(0, -3) + '.txt' : name}"`,
       'Cache-Control': 'no-store',
     },
   });

@@ -1,5 +1,5 @@
 import Stripe from 'stripe';
-import { BASE, byId, packById, PACKS } from '../../../lib/prompt-packs';
+import { BASE, availableExtras, packById, PACKS } from '../../../lib/prompt-packs';
 
 export const runtime = 'nodejs';
 
@@ -32,9 +32,9 @@ export async function POST(req) {
     ];
 
     const picked = [];
-    for (const id of Array.isArray(addons) ? addons : []) {
-      const a = byId(id);
-      if (!a) continue;
+    for (const id of new Set(Array.isArray(addons) ? addons : [])) {
+      const a = availableExtras(pack).find(item => item.id === id);
+      if (!a) return Response.json({error: 'Unavailable extra'}, {status: 400});
       picked.push(a.id);
       line_items.push({
         quantity: 1,
