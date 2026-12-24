@@ -6,7 +6,7 @@
 const wrap = {
   maxWidth: 760,
   margin: '0 auto',
-  padding: '120px 20px 96px',
+  padding: '52px 20px 96px',
 };
 
 export default function LegalPage({ title, updated, children }) {
@@ -17,7 +17,7 @@ export default function LegalPage({ title, updated, children }) {
           fontSize: 12,
           letterSpacing: 2,
           textTransform: 'uppercase',
-          color: '#a8791f',
+          color: '#ffca45',
           fontWeight: 700,
           margin: '0 0 12px',
         }}
@@ -40,7 +40,7 @@ export default function LegalPage({ title, updated, children }) {
         .legal-body p { margin: 0 0 16px; }
         .legal-body ul { margin: 0 0 16px; padding-left: 22px; }
         .legal-body li { margin-bottom: 8px; }
-        .legal-body a { color: #7fb0ff; }
+        .legal-body a { color: #ffca45; }
         .legal-body strong { color: #e8f1ff; }
       `}</style>
     </div>

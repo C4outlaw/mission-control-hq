@@ -1281,59 +1281,13 @@ export default function StoreClient() {
 
   return (
     <main className="tls">
-      <h1 style={{ position: 'absolute', width: 1, height: 1, padding: 0, margin: -1, overflow: 'hidden', clip: 'rect(0,0,0,0)', whiteSpace: 'nowrap', border: 0 }}>
-        The Lost Jamaican Store — Jamaican slang merch, video-making courses, and AI prompt packs
-      </h1>
-
-      {/* ---------- Hero ---------- */}
-      <section className="tls-hero">
-        <div className="tls-hero-media" aria-hidden="true">
-          {heroVideoOk ? (
-            <video
-              poster="/store/hero-poster.webp"
-              autoPlay muted loop playsInline preload="metadata"
-            >
-              <source media="(max-width: 768px)" src="/store/hero-mobile.mp4" type="video/mp4" />
-              <source src="/store/hero.mp4" type="video/mp4" onError={() => setHeroVideoOk(false)} />
-            </video>
-          ) : (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img src="/store/hero-poster.webp" alt="" />
-          )}
-        </div>
-        <div className="tls-shell tls-hero-inner">
-          <div className="tls-hero-foot">
-            <div className="tls-hero-actions">
-              <button className="tls-link tls-sound" onClick={toggleWelcome} aria-pressed={welcomePlaying}>
-                {welcomePlaying ? '🔇 Mute' : '🔊 Hear di welcome'}
-              </button>
-              <a href="#shop" className="tls-link">Shop Drop 01</a>
-            </div>
-          </div>
-        </div>
-        <div className="tls-marquee" aria-hidden="true">
-          <div className="tls-marquee-track">
-            {marqueeRun.map((ph, i) => (
-              <span key={i}>
-                <i>{ph}</i> &nbsp;·
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- Urgency strip ---------- */}
-      <div className="drop-strip" role="note">
-        <span className="drop-strip-live" aria-hidden="true" />
-        <strong>Drop 01 is live</strong>
-        <span>· launch pricing until the next drop lands · printed to order, arrives in 5–10 business days</span>
+      <div className="merch-intro">
+        <small>THE LOST JAMAICAN</small>
+        <h1>Merch <em>shop</em></h1>
+        <p>Explore the collection. Printed to order with delivery in 5–10 business days.</p>
+        <a href="#products">Shop the collection ↓</a>
+        <a href="/prompts">Looking for prompt packs? →</a>
       </div>
-
-      {/* ============ One shop, one flow ============ *
-        * Three stacked sections with three card styles read as three
-        * different shops. This is a single wall of product: the proven
-        * sellers first, a sticky bar to jump between departments, and only a
-        * thin labelled rule where one department becomes the next.        */}
       <section id="shop" className="drop">
         <div className="tls-shell">
           {/* The owner, wearing the stock, directly above it. This replaced a 767px
@@ -1353,7 +1307,7 @@ export default function StoreClient() {
             </nav>
           </div>
 
-          <div className="bb-bar is-sticky is-dark">
+          <div id="products" className="bb-bar is-sticky is-dark">
             <p className="bb-bar-count">{shopResults.length} {shopResults.length === 1 ? 'item' : 'items'}</p>
             {/* With one department left, "All" and its single tab show the same grid. */}
             {DEPARTMENTS.length > 1 && (
@@ -1409,6 +1363,42 @@ export default function StoreClient() {
           <h2 className="shop-books-h">For the kids</h2>
           <p className="shop-books-sub">Activity books, sold through Amazon.</p>
           <StoreBooks />
+        </div>
+      </section>
+
+      <section className="tls-hero">
+        <div className="tls-hero-media" aria-hidden="true">
+          {heroVideoOk ? (
+            <video
+              poster="/store/hero-poster.webp"
+              muted loop playsInline preload="none"
+            >
+              <source media="(max-width: 768px)" src="/store/hero-mobile.mp4" type="video/mp4" />
+              <source src="/store/hero.mp4" type="video/mp4" onError={() => setHeroVideoOk(false)} />
+            </video>
+          ) : (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img src="/store/hero-poster.webp" alt="" />
+          )}
+        </div>
+        <div className="tls-shell tls-hero-inner">
+          <div className="tls-hero-foot">
+            <div className="tls-hero-actions">
+              <button className="tls-link tls-sound" onClick={toggleWelcome} aria-pressed={welcomePlaying}>
+                {welcomePlaying ? '🔇 Mute' : '🔊 Play Myrie’s welcome'}
+              </button>
+              <a href="#shop" className="tls-link">Back to the collection</a>
+            </div>
+          </div>
+        </div>
+        <div className="tls-marquee" aria-hidden="true">
+          <div className="tls-marquee-track">
+            {marqueeRun.map((ph, i) => (
+              <span key={i}>
+                <i>{ph}</i> &nbsp;·
+              </span>
+            ))}
+          </div>
         </div>
       </section>
 

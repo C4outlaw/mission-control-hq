@@ -1,12 +1,15 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { masthead, foot } from "../../lib/academy-shell.mjs";
 
 export function academy() {
   const read = (file) =>
     readFileSync(join(process.cwd(), "app", "academy", file), "utf8");
   return new Response(
     read("index.html")
-      .replace("/*style*/", () => read("academy.css"))
+      .replace("<!--header-->", () => masthead("/academy"))
+      .replace("<!--footer-->", () => foot)
+      .replace("/*style*/", () => read("academy.css") + "\n" + read("shell.css"))
       .replace(
         "/*script*/",
         () =>

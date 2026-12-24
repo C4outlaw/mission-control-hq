@@ -81,21 +81,6 @@ export default function PromptsPage() {
   }
   return (
     <div className="packShop">
-      <header>
-        <a href="/academy" className="brand">
-          Myrie <strong>AI Academy</strong>
-        </a>
-        <nav aria-label="Academy">
-          <a href="/academy#courses">Courses</a>
-          <a href="/prompts" aria-current="page">
-            Prompt packs
-          </a>
-          <a href="/academy#resources">Free tools</a>
-          <a href="/academy#about">About Myrie</a>
-          <a href="/store">Merch</a>
-        </nav>
-        <a href="/academy#learning">My learning</a>
-      </header>
       <main>
         {!pack ? (
           <>
@@ -121,14 +106,18 @@ export default function PromptsPage() {
               onChange={(e) => search(e.target.value)}
             />
             <div className="packGrid">
-              {results.map((p) => (
+              {results.map((p, index) => (
                 <a
                   className="product"
                   key={p.id}
                   href={productUrl(p.id)}
                   onClick={(e) => choose(e, p.id)}
                 >
-                  <img src={p.cover} alt="" width="1080" height="1440" loading="lazy" />
+                  <img
+                    src={p.cover.replace(/-academy-v3\.jpg$/, "-academy-v3.webp")}
+                    alt="" width="720" height="960"
+                    loading={index < 3 ? "eager" : "lazy"}
+                  />
                   <div>
                     <small>{p.metric || p.shots + " shots"}</small>
                     <h2>{p.subject}</h2>

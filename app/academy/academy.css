@@ -259,7 +259,7 @@ dialog {
 }
 .art {
   position: relative;
-  aspect-ratio: 1.83;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
 }
 .art img,
@@ -272,30 +272,15 @@ dialog {
 .art img {
   object-position: 50% 26%;
 }
-.card:hover img {
-  transform: scale(1.04);
-}
-.art b,
-.art span {
-  position: absolute;
-  top: 16px;
-  background: #090c10dc;
-  border-radius: 6px;
-  left: 16px;
-  padding: 5px 12px;
-  font-size: 14px;
-  color: white;
-}
-.art span {
-  left: auto;
-  right: 16px;
-  border-radius: 50%;
-  font-size: 18px;
-}
-.card:first-child .art b {
-  background: var(--gold);
-  color: black;
-}
+.card:hover, .card:focus-visible {border-color:var(--gold)}
+.card .art img {display:block;object-fit:contain}
+.card {display:flex;flex-direction:column;padding:10px}
+.card .art {border-radius:9px}
+.card .pad {display:flex;flex-direction:column;flex:1;padding:18px 10px 10px}
+.course-meta {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.course-meta b {font-size:13px;color:var(--gold)}
+.course-action {margin-top:auto;padding-top:20px;font-size:15px;color:var(--gold)}
+.course-detail .course-cover {width:min(100%,355px);aspect-ratio:3/4;max-height:none;height:auto;justify-self:center;object-fit:contain}
 .pad {
   padding: 22px;
 }
@@ -676,18 +661,6 @@ aside {
 .card:has(.art img) .art {
   background: #121213;
 }
-.card .art.brandArt img {
-  object-position: center 49%;
-  object-fit: contain;
-}
-.art.brandArt {
-  background: linear-gradient(120deg, #201f1e, #080808) !important;
-}
-.split .crest {
-  object-fit: contain;
-  background: #111;
-}
-
 .hero .plain {
   font-weight: 600;
   font-size: 15px;
@@ -786,3 +759,4 @@ footer small {
 button:disabled {opacity:.55;cursor:not-allowed}
 #prompt {overflow-wrap:anywhere}
 .box label {display:block;margin-top:14px}
+@media(max-width:760px){.course-detail .course-cover{width:min(78%,260px);grid-row:1}.card{max-width:430px;width:100%;margin-inline:auto}.filters{gap:8px}.filters a{font-size:14px;padding:9px 13px}}

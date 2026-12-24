@@ -1,6 +1,7 @@
 import { Manrope, Fraunces } from "next/font/google";
 import "./globals.css";
 import "./marketing.css";
+import "./academy/shell.css";
 import ScrollProgress from "../components/motion/ScrollProgress";
 import ScrollCTA from "../components/layout/ScrollCTA";
 import SmoothScroll from "../components/layout/SmoothScroll";
@@ -14,28 +15,12 @@ const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-editorial", di
 export const metadata = {
   metadataBase: new URL('https://www.myriehq.com'),
   title: {
-    default: 'Myrie HQ | The Lost Jamaican — Dancehall & Reggae History',
+    default: 'Myrie AI Academy | The Lost Jamaican',
     template: '%s | Myrie HQ',
   },
-  // The root is the strongest URL on the domain, so it has to carry the thing
-  // people actually search for. The agency keywords still rank from their own
-  // dedicated pages (/daytona-beach-marketing-agency, /local-seo-orlando, ...).
-  description:
-    'The Lost Jamaican: cinematic short documentaries on dancehall and reggae history, plus the prompt packs behind them. From Myrie HQ in Daytona Beach.',
-  keywords: [
-    'The Lost Jamaican',
-    'dancehall history',
-    'reggae history',
-    'Jamaican music history',
-    'dancehall documentary',
-    'Daytona marketing agency',
-    'Orlando marketing agency',
-    'restaurant website design',
-    'bar marketing',
-    'local SEO Daytona',
-    'local SEO Orlando',
-    'Myrie HQ',
-  ],
+  description: 'Learn AI storytelling with Myrie O’Neil. Explore free lessons, video prompt packs and The Lost Jamaican shop.',
+  keywords: ['Myrie AI Academy', 'The Lost Jamaican', 'AI video courses', 'Jamaican storytelling', 'AI prompt packs', 'Myrie HQ'],
+  icons: { icon: '/academy-mark.svg' },
   // Google Search Console: set GOOGLE_SITE_VERIFICATION in Vercel to the
   // content value of the HTML-tag method, redeploy, then press Verify.
   ...(process.env.GOOGLE_SITE_VERIFICATION
@@ -44,15 +29,15 @@ export const metadata = {
   openGraph: {
     type: 'website',
     url: 'https://www.myriehq.com',
-    title: 'Myrie HQ | The Lost Jamaican — Dancehall & Reggae History',
-    description: 'Cinematic short documentaries on dancehall and reggae history, and the prompt packs behind them.',
+    title: 'Myrie AI Academy | The Lost Jamaican',
+    description: 'Learn AI video storytelling with The Lost Jamaican. Start with a free lesson or explore the prompt packs.',
     siteName: 'Myrie HQ',
     images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'The Lost Jamaican — dancehall and reggae history from Myrie HQ' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Myrie HQ | The Lost Jamaican — Dancehall & Reggae History',
-    description: 'Cinematic short documentaries on dancehall and reggae history, and the prompt packs behind them.',
+    title: 'Myrie AI Academy | The Lost Jamaican',
+    description: 'Learn AI video storytelling with The Lost Jamaican. Start with a free lesson or explore the prompt packs.',
     images: ['/og-image.jpg'],
   },
 };

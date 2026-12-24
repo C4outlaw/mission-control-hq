@@ -1,6 +1,5 @@
 import { pageMeta } from '../../lib/seo';
-import SiteNav from '../../components/layout/SiteNav';
-import Footer from '../../components/layout/Footer';
+import { AcademyHeader, AcademyFooter } from '../../components/layout/AcademyShell';
 import LegalPage from '../../components/sections/LegalPage';
 
 export const metadata = pageMeta({
@@ -12,8 +11,9 @@ export const metadata = pageMeta({
 
 export default function PrivacyPage() {
   return (
-    <main className="myrie-marketing">
-      <SiteNav />
+    <div className="hq-document">
+      <AcademyHeader path="/privacy" />
+      <main>
       <LegalPage title="Privacy Policy" updated="28 September 2026">
         <p>
           Myrie HQ is run by Oneil Myrie from Daytona Beach, Florida. This page
@@ -99,7 +99,8 @@ export default function PrivacyPage() {
           If this policy changes, the date at the top of the page changes with it.
         </p>
       </LegalPage>
-      <Footer />
-    </main>
+      </main>
+      <AcademyFooter />
+    </div>
   );
 }

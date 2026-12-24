@@ -1,20 +1,22 @@
+import { AcademyHeader, AcademyFooter } from '../../components/layout/AcademyShell';
+
 export const metadata = {
   title: 'Prompt Packs — The Lost Jamaican',
   description:
-    'Every prompt, model setting and quality gate behind our dancehall and reggae documentary shorts. Name your price and get the exact pack for your next video.',
+    'Explore video prompt packs from Myrie AI Academy, with copyable exercises, scene templates and production notes from The Lost Jamaican.',
   alternates: {
     canonical: 'https://www.myriehq.com/prompts',
   },
   openGraph: {
     title: 'Prompt Packs — The Lost Jamaican',
     description:
-      'The exact prompts, model settings, and quality gates behind our dancehall & reggae documentary shorts.',
+      'Practice AI storytelling with project guides and scene prompts from The Lost Jamaican.',
     url: 'https://www.myriehq.com/prompts',
     type: 'website',
-    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'The Lost Jamaican Prompt Packs' }],
+    images: [{ url: '/prompts/covers/prompt-guide-academy-v3.jpg', width: 1080, height: 1440, alt: 'The Lost Jamaican Prompt Packs' }],
   },
 };
 
 export default function PromptsLayout({ children }) {
-  return children;
+  return <><AcademyHeader path="/prompts" />{children}<AcademyFooter /></>;
 }

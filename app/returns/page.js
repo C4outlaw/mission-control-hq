@@ -1,6 +1,5 @@
 import { pageMeta } from '../../lib/seo';
-import SiteNav from '../../components/layout/SiteNav';
-import Footer from '../../components/layout/Footer';
+import { AcademyHeader, AcademyFooter } from '../../components/layout/AcademyShell';
 import LegalPage from '../../components/sections/LegalPage';
 
 export const metadata = pageMeta({
@@ -12,8 +11,9 @@ export const metadata = pageMeta({
 
 export default function ReturnsPage() {
   return (
-    <main className="myrie-marketing">
-      <SiteNav />
+    <div className="hq-document">
+      <AcademyHeader path="/returns" />
+      <main>
       <LegalPage title="Returns & Refunds" updated="28 September 2026">
         <p>
           <strong>You have 30 days from the day your order is delivered.</strong> Write to{' '}
@@ -68,7 +68,8 @@ export default function ReturnsPage() {
           your bank usually takes a few working days to show it.
         </p>
       </LegalPage>
-      <Footer />
-    </main>
+      </main>
+      <AcademyFooter />
+    </div>
   );
 }

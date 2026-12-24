@@ -1,0 +1,18 @@
+.merch-academy, .merch-academy .tls {background:#0b0d10;color:#faf9f5}
+.merch-academy .merch-intro {
+  width:min(88%,1240px);margin:auto;padding:clamp(26px,4vw,56px) 0 26px;
+  text-align:left;font:16px/1.55 "Segoe UI",Arial,sans-serif;
+}
+.merch-academy .merch-intro small {font-size:14px;letter-spacing:1.4px;font-weight:700;color:#ffca45}
+.merch-academy .merch-intro h1 {font:700 clamp(38px,5vw,68px)/1.04 Arial,sans-serif;letter-spacing:-.05em;color:#faf9f5;text-transform:none;margin:15px 0}
+.merch-academy .merch-intro em {font:italic 400 1em/1 Georgia,serif;color:#ffca45}
+.merch-academy .merch-intro p {color:#c7cbd1;font:inherit;margin:0 0 12px}
+.merch-academy .merch-intro a {display:inline-block;color:#ffca45;font-weight:600;text-decoration:none;margin:4px 28px 4px 0}
+.merch-academy .merch-intro a:hover {text-decoration:underline}
+.merch-academy .drop {padding-top:0}
+.merch-academy .bb-bar.is-sticky.is-dark {top:0}
+.merch-academy .shop-preferences {display:flex;gap:16px;align-items:center;justify-content:center;padding:20px}
+.merch-academy .tls-hero {max-width:820px;margin:40px auto}
+.merch-academy .tls-hero-media {aspect-ratio:16/9}
+.merch-academy .tls-marquee {display:none}
+@media(max-width:760px){.merch-academy .merch-intro {width:90%}}

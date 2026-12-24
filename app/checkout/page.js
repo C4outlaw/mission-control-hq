@@ -1,5 +1,4 @@
-import SiteNav from '../../components/layout/SiteNav';
-import Footer from '../../components/layout/Footer';
+import { AcademyHeader, AcademyFooter } from '../../components/layout/AcademyShell';
 import { CATALOGUE } from '../../lib/store-unified';
 
 // Meta's checkout URL endpoint.
@@ -41,9 +40,10 @@ export default async function MetaCheckoutPage({ searchParams }) {
   const first = lines[0]?.item;
 
   return (
-    <main className="myrie-marketing">
-      <SiteNav />
-      <div style={{ maxWidth: 640, margin: '0 auto', padding: '120px 20px 96px' }}>
+    <div className="hq-document">
+      <AcademyHeader path="/checkout" />
+      <main>
+      <div style={{ maxWidth: 640, margin: '0 auto', padding: '52px 20px 96px' }}>
         <p style={{ fontSize: 12, letterSpacing: 2, textTransform: 'uppercase', color: '#a8791f', fontWeight: 700, margin: '0 0 12px' }}>
           The Lost Jamaican
         </p>
@@ -96,8 +96,9 @@ export default async function MetaCheckoutPage({ searchParams }) {
           </>
         )}
       </div>
-      <Footer />
-    </main>
+      </main>
+      <AcademyFooter />
+    </div>
   );
 }
 

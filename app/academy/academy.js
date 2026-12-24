@@ -33,9 +33,9 @@ function cards(ids) {
     ids
       .map((i) => {
         const c = courses[i];
-        return `<a class="card" href="#course-${i}"><div class="art ${i === 2 ? "brandArt" : ""}"><img src="${c.image}" alt=""><b>${i === 0 ? c.price : "Coming soon"}</b><span>↗</span></div>
- <div class="pad"><small>${c.level} &nbsp; • &nbsp; ${c.lessons.length} lessons</small><h3>${c.title}</h3>
- ${state.joined[i] ? `<progress value="${count(i)}" max="${c.lessons.length}"></progress><small>${count(i)} complete</small>` : `<p>${c.summary}</p>`}</div></a>`;
+        return `<a class="card" href="#course-${i}"><div class="art"><img src="${c.image}" alt="" width="1080" height="1440"></div>
+ <div class="pad"><div class="course-meta"><b>${i === 0 ? "Free" : "Coming soon"}</b><small>${c.level} &nbsp; • &nbsp; ${c.lessons.length} lessons</small></div><h3>${c.title}</h3>
+ ${state.joined[i] ? `<progress value="${count(i)}" max="${c.lessons.length}"></progress><small>${count(i)} complete</small>` : `<p>${c.summary}</p>`}<strong class="course-action">${i ? "View syllabus" : state.joined[i] ? "View progress" : "Explore free course"} →</strong></div></a>`;
       })
       .join("") +
     "</div>"
@@ -81,10 +81,10 @@ function detail(i) {
   const c = courses[i],
     joined = state.joined[i];
   if (i > 0)
-    return `<div class="split"><div><div class="eyebrow">Coming soon · ${c.lessons.length} lessons</div><h2>${c.title}</h2><p>${c.summary}</p><p>Planned price ${c.price}. Enrollment is closed while we finish this course.</p>${link("lesson-0-0", "Try a free lesson →")}</div><img class="${i === 2 ? "crest" : ""}" src="${c.image}" alt=""></div><h3>Course outline</h3>${c.lessons.map(([title], n) => `<div class="row"><b>${n + 1}</b>${title}</div>`).join("")}`;
-  return `<div class="split"><div><div class="eyebrow">${c.level} • ${c.lessons.length} LESSONS</div><h2>${c.title}</h2><p>${c.summary}</p><p>Written lessons with worked examples, practice prompts and instant feedback. Finish with a project and a printable certificate. External AI tools may cost extra.</p>
+    return `<div class="split course-detail"><div><div class="eyebrow">Coming soon · ${c.lessons.length} lessons</div><h2>${c.title}</h2><p>${c.summary}</p><p>Planned price ${c.price}. Enrollment is closed while we finish this course.</p>${link("lesson-0-0", "Try a free lesson →")}</div><img class="course-cover" src="${c.image}" alt="" width="1080" height="1440"></div><h3>Course outline</h3>${c.lessons.map(([title], n) => `<div class="row"><b>${n + 1}</b>${title}</div>`).join("")}`;
+  return `<div class="split course-detail"><div><div class="eyebrow">${c.level} • ${c.lessons.length} LESSONS</div><h2>${c.title}</h2><p>${c.summary}</p><p>Written lessons with worked examples, practice prompts and instant feedback. Finish with a project and a printable certificate. External AI tools may cost extra.</p>
  ${joined ? link("lesson-" + i + "-" + next(i), count(i) === c.lessons.length ? "Review course" : "Continue learning →") : `<button class="cta" id="enrol">${i === 0 ? "Start my free lesson" : "Course · " + c.price} →</button>`}
- ${count(i) === c.lessons.length ? link("certificate-" + i, "View certificate", "outline") : ""}</div><img class="${i === 2 ? "crest" : ""}" src="${c.image}" alt="${["Model in a cream 876 tee", "Myrie in the studio", "The Lost Jamaican gold crest"][i]}"></div>${project(i)}<h3>Course outline</h3>${c.lessons.map(([title], j) => `<a class="row" href="#${joined || i === 0 ? "lesson-" + i + "-" + j : "course-" + i}" ${joined || i === 0 ? "" : "data-enrol"}><b>${state.done[i + "-" + j] ? "✓" : String(j + 1).padStart(2, "0")}</b>${title}<span>→</span></a>`).join("")}`;
+ ${count(i) === c.lessons.length ? link("certificate-" + i, "View certificate", "outline") : ""}</div><img class="course-cover" src="${c.image}" alt="" width="1080" height="1440"></div>${project(i)}<h3>Course outline</h3>${c.lessons.map(([title], j) => `<a class="row" href="#${joined || i === 0 ? "lesson-" + i + "-" + j : "course-" + i}" ${joined || i === 0 ? "" : "data-enrol"}><b>${state.done[i + "-" + j] ? "✓" : String(j + 1).padStart(2, "0")}</b>${title}<span>→</span></a>`).join("")}`;
 }
 const examples = [
   ["a black T-shirt with a gold crest on the left chest", "people choosing their first shirt"],
@@ -243,10 +243,12 @@ function render() {
     body = `<article class="cert"><div class="eyebrow">MYRIE AI ACADEMY</div><h2>Certificate of completion</h2><p>Presented to</p><h2><em>${esc(state.name || "Academy learner")}</em></h2><p>for completing all ${c.lessons.length} lessons of</p><h3>${c.title}</h3><p>Myrie O’Neil · The Lost Jamaican</p><small>SELF-REPORTED COMPLETION</small></article><button id="print" class="cta">Print / Save PDF</button>`;
   else if (["faq", "about"].includes(view)) body = pages[view];
   else view = "home";
+  const heading = view === "lesson" ? c.lessons[j][0] : view === "course" ? c.title : ({courses:"Courses",learning:"My learning",resources:"Free tools",about:"About Myrie",faq:"Help & FAQ",certificate:"Certificate"})[view];
+  document.title = heading ? heading + " | Myrie AI Academy" : "Myrie AI Academy • The Lost Jamaican";
   main.innerHTML =
     view === "home"
       ? home()
-      : `<section class="wrap block">${link(view === "lesson" ? "course-" + i : "home", view === "lesson" ? "← Course overview" : "← Academy home", "back")}${body}</section>`;
+      : `<section class="wrap block">${link(view === "lesson" ? "course-" + i : view === "course" ? "courses" : "home", view === "lesson" ? "← Course overview" : view === "course" ? "← All courses" : "← Academy home", "back")}${body}</section>`;
   document
     .querySelectorAll("header a")
     .forEach((a) =>

@@ -1,7 +1,7 @@
 const courses = [
   {
     "title": "Your First AI Creation",
-    "image": "/store/model/area876--w-curls-crm.jpg",
+    "image": "/academy-covers/creation-v3.webp",
     "level": "Starter",
     "price": "Free",
     "summary": "Turn a photo on your phone into a three-shot story plan. No editing experience needed.",
@@ -40,7 +40,7 @@ const courses = [
   },
   {
     "title": "Make Your First AI Video",
-    "image": "/store/hero-poster.webp",
+    "image": "/academy-covers/video-v3.webp",
     "level": "Beginner",
     "price": "$29.99",
     "summary": "Create a 15-second vertical video on your phone, from the opening line to the final export.",
@@ -85,7 +85,7 @@ const courses = [
   },
   {
     "title": "AI for Small Business",
-    "image": "/store/shoot/lost-jamaican-x-tee/detail-grid.webp",
+    "image": "/academy-covers/business-v3.webp",
     "level": "Business",
     "price": "$149",
     "summary": "Plan a week of posts for a clothing drop, handle customer questions and measure orders.",
