@@ -5,6 +5,23 @@ import "./packs.css";
 
 const money = (cents) => "$" + (cents / 100).toFixed(2);
 const productUrl = (id) => "/prompts?pack=" + encodeURIComponent(id);
+// Preserve the original catalogue order for legacy checkout and fulfilment.
+const shelf = [...PACKS].sort((a, b) => (b.posted || "").localeCompare(a.posted || ""));
+
+function PackCover({ item, eager = false }) {
+  const loading = eager ? "eager" : "lazy";
+  if (!item.strip) return (
+    <img src={item.cover.replace(/-academy-v3\.jpg$/, "-academy-v3.webp")}
+      alt="" width="720" height="960" loading={loading} />
+  );
+  return (
+    <span className="episodeCase">
+      <img src={item.cover.replace(/\.jpg$/, ".webp")} width="600" height="800" alt="" loading={loading} />
+      <img src={item.strip} width="108" height="768" alt="" loading={loading} />
+      <span>Prompt pack <time dateTime={item.posted.slice(0, 10)}>{item.posted.slice(0, 10)}</time></span>
+    </span>
+  );
+}
 export default function PromptsPage() {
   const [selected, select] = useState(null);
   const [query, search] = useState("");
@@ -32,8 +49,8 @@ export default function PromptsPage() {
     return () => window.removeEventListener("popstate", sync);
   }, []);
   const pack = PACKS.find((p) => p.id === selected);
-  const results = PACKS.filter((p) =>
-    [p.subject, p.tagline, p.name, p.id]
+  const results = shelf.filter((p) =>
+    [p.subject, p.tagline, p.name, p.id, p.watch]
       .join(" ")
       .toLowerCase()
       .includes(query.trim().toLowerCase()),
@@ -117,11 +134,7 @@ export default function PromptsPage() {
                   href={productUrl(p.id)}
                   onClick={(e) => choose(e, p.id)}
                 >
-                  <img
-                    src={p.cover.replace(/-academy-v3\.jpg$/, "-academy-v3.webp")}
-                    alt="" width="720" height="960"
-                    loading={index < 3 ? "eager" : "lazy"}
-                  />
+                  <PackCover item={p} eager={index < 3} />
                   <div>
                     <small>{p.metric || p.shots + " shots"}</small>
                     <h2>{p.subject}</h2>
@@ -149,7 +162,8 @@ export default function PromptsPage() {
             </a>
             <div className="purchase">
               <div>
-                <img src={pack.cover} alt={pack.subject + " cover"} />
+                <PackCover item={pack} eager />
+                {pack.watch && <a className="trial" href={pack.watch} target="_blank" rel="noopener noreferrer">Watch the original on YouTube ↗</a>}
               </div>
               <section>
                 <small>THE LOST JAMAICAN · DIGITAL DOWNLOAD</small>

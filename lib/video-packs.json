@@ -1,1 +1,362 @@
-[]
+[
+  {
+    "id": "cham-free-speech",
+    "subject": "Baby Cham and Free Speech",
+    "name": "Baby Cham and Free Speech — Prompt Pack",
+    "tagline": "Stage a debate around one lyric",
+    "blurb": "Can a lyric about a public figure be social commentary? Stage a debate around one lyric. Build a 16-second adaptation with a text assistant, an image generator and an image-to-video tool. AI credits and source footage are separate.",
+    "metric": "12 prompts",
+    "includes": [
+      "Four-page PDF and copyable text file in one ZIP",
+      "Four image prompts, four motion prompts and four writing and review prompts",
+      "Episode link, four viewing cues and an editing exercise"
+    ],
+    "file": "cham-free-speech-director.zip",
+    "cover": "/prompts/covers/cham-free-speech-v3.jpg",
+    "watch": "https://www.youtube.com/watch?v=5Ee5BzTbnPo",
+    "posted": "2026-12-23 23:50",
+    "strip": "/prompts/covers/cham-free-speech-strip.webp"
+  },
+  {
+    "id": "mosquitoes",
+    "subject": "Why Mosquitoes Pick You",
+    "name": "Why Mosquitoes Pick You — Prompt Pack",
+    "tagline": "Turn a veranda mystery into a science short",
+    "blurb": "Why is only one person on the veranda swatting? Turn a veranda mystery into a science short. Build a 16-second adaptation with a text assistant, an image generator and an image-to-video tool. AI credits and source footage are separate.",
+    "metric": "12 prompts",
+    "includes": [
+      "Four-page PDF and copyable text file in one ZIP",
+      "Four image prompts, four motion prompts and four writing and review prompts",
+      "Episode link, four viewing cues and an editing exercise"
+    ],
+    "file": "mosquitoes-director.zip",
+    "cover": "/prompts/covers/mosquitoes-v3.jpg",
+    "watch": "https://www.youtube.com/watch?v=beBJrPeB05U",
+    "posted": "2026-12-23 20:07",
+    "strip": "/prompts/covers/mosquitoes-strip.webp"
+  },
+  {
+    "id": "cash-or-ticket",
+    "subject": "J$5,000 Cash or a Ticket?",
+    "name": "J$5,000 Cash or a Ticket? — Prompt Pack",
+    "tagline": "Build a courtroom reveal from one prop",
+    "blurb": "What changes when the driver asks for a receipt? Build a courtroom reveal from one prop. Build a 16-second adaptation with a text assistant, an image generator and an image-to-video tool. AI credits and source footage are separate.",
+    "metric": "12 prompts",
+    "includes": [
+      "Four-page PDF and copyable text file in one ZIP",
+      "Four image prompts, four motion prompts and four writing and review prompts",
+      "Episode link, four viewing cues and an editing exercise"
+    ],
+    "file": "cash-or-ticket-director.zip",
+    "cover": "/prompts/covers/cash-or-ticket-v3.jpg",
+    "watch": "https://www.youtube.com/watch?v=C4mtb0tPH40",
+    "posted": "2026-12-23 19:24",
+    "strip": "/prompts/covers/cash-or-ticket-strip.webp"
+  },
+  {
+    "id": "john-crow",
+    "subject": "John Crow and White Belly",
+    "name": "John Crow and White Belly — Prompt Pack",
+    "tagline": "Tell a rescue story without dialogue",
+    "blurb": "Would you make room for the bird you once sheltered? Tell a rescue story without dialogue. Build a 16-second adaptation with a text assistant, an image generator and an image-to-video tool. AI credits and source footage are separate.",
+    "metric": "12 prompts",
+    "includes": [
+      "Four-page PDF and copyable text file in one ZIP",
+      "Four image prompts, four motion prompts and four writing and review prompts",
+      "Episode link, four viewing cues and an editing exercise"
+    ],
+    "file": "john-crow-director.zip",
+    "cover": "/prompts/covers/john-crow-v3.jpg",
+    "watch": "https://www.youtube.com/watch?v=F-vrzLrzpJY",
+    "posted": "2026-12-23 19:16",
+    "strip": "/prompts/covers/john-crow-strip.webp"
+  },
+  {
+    "id": "taino-words",
+    "subject": "Taíno Words We Still Use",
+    "name": "Taíno Words We Still Use — Prompt Pack",
+    "tagline": "Trace language through familiar objects",
+    "blurb": "Which word did you use before you knew its journey? Trace language through familiar objects. Build a 16-second adaptation with a text assistant, an image generator and an image-to-video tool. AI credits and source footage are separate.",
+    "metric": "12 prompts",
+    "includes": [
+      "Four-page PDF and copyable text file in one ZIP",
+      "Four image prompts, four motion prompts and four writing and review prompts",
+      "Episode link, four viewing cues and an editing exercise"
+    ],
+    "file": "taino-words-director.zip",
+    "cover": "/prompts/covers/taino-words-v3.jpg",
+    "watch": "https://www.youtube.com/watch?v=bAIFKY5eK3E",
+    "posted": "2026-12-23 19:13",
+    "strip": "/prompts/covers/taino-words-strip.webp"
+  },
+  {
+    "id": "news-gifts-dec23",
+    "subject": "Christmas Gifts • Dec 23 PM",
+    "name": "Christmas Gifts • Dec 23 PM — Prompt Pack",
+    "tagline": "Lead a news roundup with a price tag",
+    "blurb": "What could a shopper get for J$500 that evening? Lead a news roundup with a price tag. Build a 16-second adaptation with a text assistant, an image generator and an image-to-video tool. AI credits and source footage are separate.",
+    "metric": "12 prompts",
+    "includes": [
+      "Four-page PDF and copyable text file in one ZIP",
+      "Four image prompts, four motion prompts and four writing and review prompts",
+      "Episode link, four viewing cues and an editing exercise"
+    ],
+    "file": "news-gifts-dec23-director.zip",
+    "cover": "/prompts/covers/news-gifts-dec23-v3.jpg",
+    "watch": "https://www.youtube.com/watch?v=RuiB5ofd9BQ",
+    "posted": "2026-12-23 19:01",
+    "strip": "/prompts/covers/news-gifts-dec23-strip.webp"
+  },
+  {
+    "id": "milk-river",
+    "subject": "Milk River Bath",
+    "name": "Milk River Bath — Prompt Pack",
+    "tagline": "Make an unusual place feel tangible",
+    "blurb": "What would you want to know before stepping into this bath? Make an unusual place feel tangible. Build a 16-second adaptation with a text assistant, an image generator and an image-to-video tool. AI credits and source footage are separate.",
+    "metric": "12 prompts",
+    "includes": [
+      "Four-page PDF and copyable text file in one ZIP",
+      "Four image prompts, four motion prompts and four writing and review prompts",
+      "Episode link, four viewing cues and an editing exercise"
+    ],
+    "file": "milk-river-director.zip",
+    "cover": "/prompts/covers/milk-river-v3.jpg",
+    "watch": "https://www.youtube.com/watch?v=jdR7uJNKa-Y",
+    "posted": "2026-12-23 18:07",
+    "strip": "/prompts/covers/milk-river-strip.webp"
+  },
+  {
+    "id": "peenie-wallie",
+    "subject": "Peenie Wallie or Firefly?",
+    "name": "Peenie Wallie or Firefly? — Prompt Pack",
+    "tagline": "Direct a nighttime macro reveal",
+    "blurb": "Which little light on the veranda stays steady? Direct a nighttime macro reveal. Build a 16-second adaptation with a text assistant, an image generator and an image-to-video tool. AI credits and source footage are separate.",
+    "metric": "12 prompts",
+    "includes": [
+      "Four-page PDF and copyable text file in one ZIP",
+      "Four image prompts, four motion prompts and four writing and review prompts",
+      "Episode link, four viewing cues and an editing exercise"
+    ],
+    "file": "peenie-wallie-director.zip",
+    "cover": "/prompts/covers/peenie-wallie-v3.jpg",
+    "watch": "https://www.youtube.com/watch?v=-85ATUDI2bs",
+    "posted": "2026-12-23 12:43",
+    "strip": "/prompts/covers/peenie-wallie-strip.webp"
+  },
+  {
+    "id": "independence-night",
+    "subject": "St Andrew • Midnight in 1962",
+    "name": "St Andrew • Midnight in 1962 — Prompt Pack",
+    "tagline": "Use darkness as a historical transition",
+    "blurb": "What did a minute feel like inside the stadium? Use darkness as a historical transition. Build a 16-second adaptation with a text assistant, an image generator and an image-to-video tool. AI credits and source footage are separate.",
+    "metric": "12 prompts",
+    "includes": [
+      "Four-page PDF and copyable text file in one ZIP",
+      "Four image prompts, four motion prompts and four writing and review prompts",
+      "Episode link, four viewing cues and an editing exercise"
+    ],
+    "file": "independence-night-director.zip",
+    "cover": "/prompts/covers/independence-night-v3.jpg",
+    "watch": "https://www.youtube.com/watch?v=ZKmdT7FcXYQ",
+    "posted": "2026-12-23 12:01",
+    "strip": "/prompts/covers/independence-night-strip.webp"
+  },
+  {
+    "id": "fried-plantain",
+    "subject": "Fried Plantain",
+    "name": "Fried Plantain — Prompt Pack",
+    "tagline": "Show ripeness and texture in four cuts",
+    "blurb": "Which plantain would you put in the pan? Show ripeness and texture in four cuts. Build a 16-second adaptation with a text assistant, an image generator and an image-to-video tool. AI credits and source footage are separate.",
+    "metric": "12 prompts",
+    "includes": [
+      "Four-page PDF and copyable text file in one ZIP",
+      "Four image prompts, four motion prompts and four writing and review prompts",
+      "Episode link, four viewing cues and an editing exercise"
+    ],
+    "file": "fried-plantain-director.zip",
+    "cover": "/prompts/covers/fried-plantain-v3.jpg",
+    "watch": "https://www.youtube.com/watch?v=Z0yLstXpM9g",
+    "posted": "2026-12-23 11:32",
+    "strip": "/prompts/covers/fried-plantain-strip.webp"
+  },
+  {
+    "id": "first-milk",
+    "subject": "A Goat’s First Milk",
+    "name": "A Goat’s First Milk — Prompt Pack",
+    "tagline": "Follow one kid through a farm story",
+    "blurb": "How do you know this is the same kid weeks later? Follow one kid through a farm story. Build a 16-second adaptation with a text assistant, an image generator and an image-to-video tool. AI credits and source footage are separate.",
+    "metric": "12 prompts",
+    "includes": [
+      "Four-page PDF and copyable text file in one ZIP",
+      "Four image prompts, four motion prompts and four writing and review prompts",
+      "Episode link, four viewing cues and an editing exercise"
+    ],
+    "file": "first-milk-director.zip",
+    "cover": "/prompts/covers/first-milk-v3.jpg",
+    "watch": "https://www.youtube.com/watch?v=DiB2hp56Fu4",
+    "posted": "2026-12-23 11:01",
+    "strip": "/prompts/covers/first-milk-strip.webp"
+  },
+  {
+    "id": "inside-an-egg",
+    "subject": "How a Hen Makes an Egg",
+    "name": "How a Hen Makes an Egg — Prompt Pack",
+    "tagline": "Connect a farm scene to a science diagram",
+    "blurb": "What happened before the shell appeared? Connect a farm scene to a science diagram. Build a 16-second adaptation with a text assistant, an image generator and an image-to-video tool. AI credits and source footage are separate.",
+    "metric": "12 prompts",
+    "includes": [
+      "Four-page PDF and copyable text file in one ZIP",
+      "Four image prompts, four motion prompts and four writing and review prompts",
+      "Episode link, four viewing cues and an editing exercise"
+    ],
+    "file": "inside-an-egg-director.zip",
+    "cover": "/prompts/covers/inside-an-egg-v3.jpg",
+    "watch": "https://www.youtube.com/watch?v=m7KKuya9GKU",
+    "posted": "2026-12-23 10:44",
+    "strip": "/prompts/covers/inside-an-egg-strip.webp"
+  },
+  {
+    "id": "visa-who-signs",
+    "subject": "U.S. Visa Part 2 • Who Signs?",
+    "name": "U.S. Visa Part 2 • Who Signs? — Prompt Pack",
+    "tagline": "Explain two roles with one desk",
+    "blurb": "Does helping someone type mean you sign for them? Explain two roles with one desk. Build a 16-second adaptation with a text assistant, an image generator and an image-to-video tool. AI credits and source footage are separate.",
+    "metric": "12 prompts",
+    "includes": [
+      "Four-page PDF and copyable text file in one ZIP",
+      "Four image prompts, four motion prompts and four writing and review prompts",
+      "Episode link, four viewing cues and an editing exercise"
+    ],
+    "file": "visa-who-signs-director.zip",
+    "cover": "/prompts/covers/visa-who-signs-v3.jpg",
+    "watch": "https://www.youtube.com/watch?v=Y2AEk0Fr6-o",
+    "posted": "2026-12-23 10:00",
+    "strip": "/prompts/covers/visa-who-signs-strip.webp"
+  },
+  {
+    "id": "news-hospital-dec23",
+    "subject": "Hospital Beds • Dec 23 AM",
+    "name": "Hospital Beds • Dec 23 AM — Prompt Pack",
+    "tagline": "Report a capacity story with care",
+    "blurb": "What does a single waiting-room number leave out? Report a capacity story with care. Build a 16-second adaptation with a text assistant, an image generator and an image-to-video tool. AI credits and source footage are separate.",
+    "metric": "12 prompts",
+    "includes": [
+      "Four-page PDF and copyable text file in one ZIP",
+      "Four image prompts, four motion prompts and four writing and review prompts",
+      "Episode link, four viewing cues and an editing exercise"
+    ],
+    "file": "news-hospital-dec23-director.zip",
+    "cover": "/prompts/covers/news-hospital-dec23-v3.jpg",
+    "watch": "https://www.youtube.com/watch?v=gwbWODStnIw",
+    "posted": "2026-12-23 08:09",
+    "strip": "/prompts/covers/news-hospital-dec23-strip.webp"
+  },
+  {
+    "id": "news-roofs-dec22",
+    "subject": "Roof Grants • Dec 22 PM",
+    "name": "Roof Grants • Dec 22 PM — Prompt Pack",
+    "tagline": "Turn a public notice into a news lead",
+    "blurb": "How can a viewer tell a grant notice from a rumour? Turn a public notice into a news lead. Build a 16-second adaptation with a text assistant, an image generator and an image-to-video tool. AI credits and source footage are separate.",
+    "metric": "12 prompts",
+    "includes": [
+      "Four-page PDF and copyable text file in one ZIP",
+      "Four image prompts, four motion prompts and four writing and review prompts",
+      "Episode link, four viewing cues and an editing exercise"
+    ],
+    "file": "news-roofs-dec22-director.zip",
+    "cover": "/prompts/covers/news-roofs-dec22-v3.jpg",
+    "watch": "https://www.youtube.com/watch?v=KyC4hw7c1RU",
+    "posted": "2026-12-22 19:00",
+    "strip": "/prompts/covers/news-roofs-dec22-strip.webp"
+  },
+  {
+    "id": "coffee-blend",
+    "subject": "Blue Mountain Coffee Blend",
+    "name": "Blue Mountain Coffee Blend — Prompt Pack",
+    "tagline": "Follow a label back to the farm",
+    "blurb": "What is the smallest word worth checking on a coffee bag? Follow a label back to the farm. Build a 16-second adaptation with a text assistant, an image generator and an image-to-video tool. AI credits and source footage are separate.",
+    "metric": "12 prompts",
+    "includes": [
+      "Four-page PDF and copyable text file in one ZIP",
+      "Four image prompts, four motion prompts and four writing and review prompts",
+      "Episode link, four viewing cues and an editing exercise"
+    ],
+    "file": "coffee-blend-director.zip",
+    "cover": "/prompts/covers/coffee-blend-v3.jpg",
+    "watch": "https://www.youtube.com/watch?v=GLv0I_3K0Tk",
+    "posted": "2026-12-22 16:30",
+    "strip": "/prompts/covers/coffee-blend-strip.webp"
+  },
+  {
+    "id": "portland-bananas",
+    "subject": "Portland • The Banana Boom",
+    "name": "Portland • The Banana Boom — Prompt Pack",
+    "tagline": "Separate a colourful legend from trade history",
+    "blurb": "Did a banana fortune really go up in smoke? Separate a colourful legend from trade history. Build a 16-second adaptation with a text assistant, an image generator and an image-to-video tool. AI credits and source footage are separate.",
+    "metric": "12 prompts",
+    "includes": [
+      "Four-page PDF and copyable text file in one ZIP",
+      "Four image prompts, four motion prompts and four writing and review prompts",
+      "Episode link, four viewing cues and an editing exercise"
+    ],
+    "file": "portland-bananas-director.zip",
+    "cover": "/prompts/covers/portland-bananas-v3.jpg",
+    "watch": "https://www.youtube.com/watch?v=cU1EAisBLcQ",
+    "posted": "2026-12-22 15:33",
+    "strip": "/prompts/covers/portland-bananas-strip.webp"
+  },
+  {
+    "id": "st-thomas-landslide",
+    "subject": "St Thomas • The 1692 Landslide",
+    "name": "St Thomas • The 1692 Landslide — Prompt Pack",
+    "tagline": "Reconstruct a landscape before and after",
+    "blurb": "What changed in the valley when the hillside gave way? Reconstruct a landscape before and after. Build a 16-second adaptation with a text assistant, an image generator and an image-to-video tool. AI credits and source footage are separate.",
+    "metric": "12 prompts",
+    "includes": [
+      "Four-page PDF and copyable text file in one ZIP",
+      "Four image prompts, four motion prompts and four writing and review prompts",
+      "Episode link, four viewing cues and an editing exercise"
+    ],
+    "file": "st-thomas-landslide-director.zip",
+    "cover": "/prompts/covers/st-thomas-landslide-v3.jpg",
+    "watch": "https://www.youtube.com/watch?v=bGsgiqVyag8",
+    "posted": "2026-12-22 14:32",
+    "strip": "/prompts/covers/st-thomas-landslide-strip.webp"
+  },
+  {
+    "id": "portia-andrew",
+    "subject": "Portia vs Andrew • Grocery Test",
+    "name": "Portia vs Andrew • Grocery Test — Prompt Pack",
+    "tagline": "Compare wages with a matched basket",
+    "blurb": "Could a smaller raise buy more of the same groceries? Compare wages with a matched basket. Build a 16-second adaptation with a text assistant, an image generator and an image-to-video tool. AI credits and source footage are separate.",
+    "metric": "12 prompts",
+    "includes": [
+      "Four-page PDF and copyable text file in one ZIP",
+      "Four image prompts, four motion prompts and four writing and review prompts",
+      "Episode link, four viewing cues and an editing exercise"
+    ],
+    "file": "portia-andrew-director.zip",
+    "cover": "/prompts/covers/portia-andrew-v3.jpg",
+    "watch": "https://www.youtube.com/watch?v=z2bVXoKAEzw",
+    "posted": "2026-12-22 13:30",
+    "strip": "/prompts/covers/portia-andrew-strip.webp"
+  },
+  {
+    "id": "st-ann-freedom",
+    "subject": "St Ann • Buying Freedom Land",
+    "name": "St Ann • Buying Freedom Land — Prompt Pack",
+    "tagline": "Tell a land story through a shared object",
+    "blurb": "How did a community turn coins into a place to live? Tell a land story through a shared object. Build a 16-second adaptation with a text assistant, an image generator and an image-to-video tool. AI credits and source footage are separate.",
+    "metric": "12 prompts",
+    "includes": [
+      "Four-page PDF and copyable text file in one ZIP",
+      "Four image prompts, four motion prompts and four writing and review prompts",
+      "Episode link, four viewing cues and an editing exercise"
+    ],
+    "file": "st-ann-freedom-director.zip",
+    "cover": "/prompts/covers/st-ann-freedom-v3.jpg",
+    "watch": "https://www.youtube.com/watch?v=ZSa1UdIiHWk",
+    "posted": "2026-12-22 13:03",
+    "strip": "/prompts/covers/st-ann-freedom-strip.webp"
+  }
+]

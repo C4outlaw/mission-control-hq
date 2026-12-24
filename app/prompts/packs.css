@@ -74,6 +74,45 @@
 .packShop .product:hover {
   border-color: #ffca45;
 }
+.packShop .episodeCase {
+  display: grid;
+  grid-template-columns: 16fr 3fr;
+  gap: 5px;
+  background: #080a0c;
+  border: 1px solid #393933;
+  padding: 5px;
+  border-radius: 9px;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.packShop .episodeCase img {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto;
+  display: block;
+  border-radius: 3px;
+  margin: 0;
+}
+.packShop .episodeCase > span {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-transform: uppercase;
+  background: #ffcf47;
+  color: #15120b;
+  padding: 3cqw 4cqw;
+  font: 900 5cqw/1.2 Arial, sans-serif;
+  letter-spacing: .045em;
+}
+.packShop .episodeCase time {font-size: 3.6cqw}
+.packShop .purchase .episodeCase {max-width: 420px; margin: 0 auto 12px}
+@media(max-width:900px){
+  .packShop .purchase .episodeCase {max-width: 216px}
+  .packShop .purchase .episodeCase img {max-height: none; margin: 0}
+}
 .packShop .purchase {
   display: grid;
   grid-template-columns: 36% 1fr;
