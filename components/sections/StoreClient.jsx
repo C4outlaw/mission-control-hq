@@ -1394,7 +1394,7 @@ export default function StoreClient() {
           <div className="tls-hero-foot">
             <div className="tls-hero-actions">
               <button className="tls-link tls-sound" onClick={toggleWelcome} aria-pressed={welcomePlaying}>
-                {welcomePlaying ? '🔇 Mute' : '🔊 Play Myrie’s welcome'}
+                {welcomePlaying ? 'Mute' : 'Play Myrie’s welcome'}
               </button>
               <a href="#shop" className="tls-link">Back to the collection</a>
             </div>

@@ -12,36 +12,6 @@ export default function sitemap() {
       priority: 0.7,
     },
     {
-      url: `${base}/magic-menu`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${base}/daytona-beach-marketing-agency`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${base}/orlando-marketing-agency`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${base}/restaurant-web-design-daytona`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.85,
-    },
-    {
-      url: `${base}/local-seo-orlando`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.85,
-    },
-    {
       url: `${base}/store`,
       lastModified: now,
       changeFrequency: 'weekly',
@@ -59,8 +29,6 @@ export default function sitemap() {
       changeFrequency: 'weekly',
       priority: 0.7,
     },
-    { url: `${base}/projects/beach-bucket-website`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${base}/projects/beach-bucket-design`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     // Yard Knowledge daily quiz (static page rewritten from /quiz).
     { url: `${base}/quiz`, lastModified: now, changeFrequency: 'daily', priority: 0.6 },
     {

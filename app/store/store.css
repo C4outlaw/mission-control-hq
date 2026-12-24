@@ -1752,3 +1752,20 @@
 /* The base rule sets this !important for the bone background, so matching it is
    the only way to lift "37 items" off the black - #666 on #0a0a0a is ~2.5:1. */
 .bb-bar.is-dark .bb-bar-count { color: #a8a299 !important; }
+
+/* 2026-12-24: coloring-book shelf restyled to the Academy palette (was rainbow on cream). */
+.kids-books.kids-books { background: #111418; border: 1px solid #2b3038; border-radius: 16px; box-shadow: none; }
+.kids-books .kids-title { color: #faf9f5; font-family: inherit; font-weight: 600; letter-spacing: -.03em; text-shadow: none; }
+.kids-books .kids-title em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; color: #ffca45; }
+.kids-books .kids-arrow { background: transparent; color: #faf9f5; border: 1px solid #545a65; box-shadow: none; }
+.kids-books .kids-arrow:hover { border-color: #ffca45; color: #ffca45; }
+.kids-books .kid-card.kid-card { background: #15181d; border: 1px solid #2b3038; border-radius: 12px; box-shadow: none; }
+.kids-books .kid-card h4 { color: #faf9f5; }
+.kids-books .kid-card .kid-subtitle { color: #b9bdc5; }
+.kids-books .kid-card .kid-price { color: #faf9f5; }
+.kids-books .kid-cover { background: #0b0d10; border: 0; border-radius: 8px; }
+.kids-books .kid-badge { background: #ffca45; color: #111317; border: 0; box-shadow: none; transform: none; }
+.kids-books .kid-btn.kid-btn { background: #ffca45; color: #111317; border: 0; box-shadow: none; border-radius: 4px; font-weight: 700; }
+.kids-books .kid-soon { color: #b9bdc5; }
+.kids-books .kid-card.kid-card h4 { color: #faf9f5 !important; }
+.kids-books .kids-arrow.kids-arrow { background: transparent !important; color: #faf9f5 !important; border: 1px solid #545a65 !important; }

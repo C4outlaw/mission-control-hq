@@ -41,6 +41,11 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/', destination: '/academy', permanent: false },
+      // Pages archived 2026-12-24 (see _archive/site-2026-12-24). Old links keep working.
+      ...['/orlando-marketing-agency', '/daytona-beach-marketing-agency', '/local-seo-orlando', '/restaurant-web-design-daytona', '/magic-menu']
+        .map((source) => ({ source, destination: '/agency', permanent: false })),
+      { source: '/projects/beach-bucket-design', destination: '/projects', permanent: false },
+      { source: '/projects/beach-bucket-website', destination: '/projects', permanent: false },
       // One host only: the bare domain served a full duplicate of the site.
       // Send every apex request to the www host the canonicals already name.
       {

@@ -22,7 +22,7 @@ const localBusinessSchema = {
 const services = [
   ['Website review', 'Find out where a visitor gets stuck on the way to a call, booking or order.', '/studio#rates', 'View rates'],
   ['Social video', 'Show how a product works or take viewers behind the scenes of your business.', '/projects', 'See the films'],
-  ['Local search', 'Help nearby customers find your location, hours and services.', '/local-seo-orlando', 'Explore local SEO'],
+  ['Local search', 'Help nearby customers find your location, hours and services.', '#contact', 'Ask about local search'],
 ];
 
 export default function AgencyPage() {
@@ -48,12 +48,6 @@ export default function AgencyPage() {
         {services.map(([name,description,url,action]) => <article key={name}>
           <h3>{name}</h3><p>{description}</p><a href={url}>{action} →</a>
         </article>)}
-      </div>
-      <div className="work-links">
-        <a href="/daytona-beach-marketing-agency">Daytona Beach marketing</a>
-        <a href="/orlando-marketing-agency">Orlando marketing</a>
-        <a href="/restaurant-web-design-daytona">Restaurant websites</a>
-        <a href="/magic-menu">Menu Magic</a>
       </div>
     </section>
     <div id="bundle" className="work-bundle">

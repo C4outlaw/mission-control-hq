@@ -172,9 +172,12 @@ function download(i, personal) {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 const pages = {
-  about: `<div class="split"><img src="/assets/profile/myrie.jpg" alt="Myrie O’Neil"><article><div class="eyebrow">MEET YOUR INSTRUCTOR</div><h2>Myrie O’Neil</h2><p>Myrie created The Lost Jamaican to tell Caribbean stories. Learn how he frames a shot, writes an opening line and keeps each scene consistent.</p><div class="actions">${link("lesson-0-0", "Try the first class →")}<a class="outline" href="/projects">See Myrie’s work</a></div></article></div>
-  <section class="block"><h3>Work with Myrie</h3><div class="actions"><a class="outline" href="/studio#rates">Studio rates</a><a class="outline" href="/agency#contact">Contact Myrie</a></div>
-  <h3>Follow The Lost Jamaican</h3><div class="actions"><a href="https://www.youtube.com/@Thelostjamaican">YouTube ↗</a><a href="https://www.instagram.com/thelostjamaican876">Instagram ↗</a><a href="https://www.tiktok.com/@thelostjamaican">TikTok ↗</a><a href="https://www.facebook.com/100091255320275">Facebook ↗</a></div></section>`,
+  about: `<div class="split"><img src="/assets/profile/myrie.jpg" alt="Myrie O’Neil"><article><div class="eyebrow">MEET YOUR INSTRUCTOR</div><h1 class="about-name">Myrie O’Neil</h1><p>Myrie created The Lost Jamaican to tell Caribbean stories, and makes every film with AI from his studio in Daytona Beach, Florida. In the Academy he shows the same steps he uses on his own films: how to frame a shot, write an opening line and keep a face consistent from scene to scene.</p><div class="actions">${link("lesson-0-0", "Try the first class →")}<a class="outline" href="/projects">See Myrie’s work</a></div></article></div>
+  <section class="block about-grid">
+  <article><div class="eyebrow">WHAT YOU LEARN</div><h3>Three skills, in order</h3><ol class="about-steps"><li><b>See the story.</b> Find the one detail in a photo that a stranger would miss.</li><li><b>Brief the AI.</b> Give it a subject, an action, a place and a light.</li><li><b>Cut three shots.</b> Detail, reveal, action. Fifteen seconds, ready to post.</li></ol></article>
+  <article><div class="eyebrow">WORK WITH MYRIE</div><h3>Hire the studio</h3><p>Short films, music videos and websites for people and local businesses.</p><div class="actions"><a class="outline" href="/studio#rates">Studio rates</a><a class="outline" href="/agency#contact">Contact Myrie</a></div></article>
+  <article><div class="eyebrow">FOLLOW</div><h3>The Lost Jamaican</h3><p>New films every day.</p><div class="actions about-social"><a href="https://www.youtube.com/@Thelostjamaican" target="_blank" rel="noopener">YouTube ↗</a><a href="https://www.instagram.com/thelostjamaican876" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.tiktok.com/@thelostjamaican" target="_blank" rel="noopener">TikTok ↗</a><a href="https://www.facebook.com/100091255320275" target="_blank" rel="noopener">Facebook ↗</a></div></article>
+  </section>`,
   faq:
     "<h2>Help & FAQ</h2>" +
     [

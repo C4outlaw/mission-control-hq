@@ -3,17 +3,9 @@
 import { useRef } from 'react';
 import { BOOKS } from '../../lib/store-books';
 
-/* "Grab your kids' coloring book!" — a compact carousel straight under the shop
+/* Kids coloring books: a compact carousel straight under the shop
    masthead. Swipe on phones, arrows on desktop; it stays one row tall however
    many books are added. Books sell on Amazon, so cards link out. */
-
-const TITLE = [
-  ['Grab', 'is-coral'],
-  ['your', 'is-teal'],
-  ["kids'", 'is-purple'],
-  ['coloring', 'is-orange'],
-  ['book!', 'is-pink'],
-];
 
 export default function StoreBooks() {
   const track = useRef(null);
@@ -28,9 +20,7 @@ export default function StoreBooks() {
     <div id="books" className="kids-books" role="region" aria-labelledby="kids-books-title">
       <div className="kids-head">
         <h3 id="kids-books-title" className="kids-title">
-          {TITLE.map(([word, tone]) => (
-            <span key={word} className={tone}>{word}</span>
-          ))}
+          Coloring books <em>for the kids</em>
         </h3>
         {BOOKS.length > 1 && (
           <div className="kids-arrows">
