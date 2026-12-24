@@ -1135,7 +1135,16 @@ export default function StoreClient() {
       const saved = JSON.parse(window.localStorage.getItem(CART_KEY) || 'null');
       if (saved && Array.isArray(saved.items) && Date.now() - saved.at < CART_TTL) {
         // Pieces since taken out of the shop are dropped rather than sent to checkout.
-        const items = saved.items.filter((i) => i && i.key && !String(i.key).startsWith('c30-'));
+        const items = saved.items.flatMap((item) => {
+          const product = CATALOGUE.find((p) => p.sellable && p.id === item?.key && p.source === item.source);
+          if (!product) return [];
+          if (product.source === 'customcat') {
+            if (!product.colors.includes(item.color) || !product.sizes.includes(item.size)) return [];
+            return [{ ...item, blank: product.blank, price: product.price }];
+          }
+          const variant = product.variants.find((v) => String(v.id) === String(item.variantId));
+          return variant ? [{ ...item, price: variant.price || product.price }] : [];
+        });
         // Read after hydration on purpose: the server has no bag to render.
         // eslint-disable-next-line react-hooks/set-state-in-effect
         if (items.length) setCart(items);

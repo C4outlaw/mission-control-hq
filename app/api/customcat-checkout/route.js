@@ -1,47 +1,10 @@
 import Stripe from 'stripe';
 import { shippingOptions } from '../../../lib/customcat-shipping';
 
+import { CATALOGUE } from '../../../lib/store-unified';
+import cc from '../../../lib/customcat-map.json';
+
 export const runtime = 'nodejs';
-
-// Simplified CustomCat checkout - uses hardcoded prices to avoid Vercel 503 from JSON import
-const PRICES = {
-  G500: { price: 19.99, name: 'T-Shirt' },
-  G185: { price: 31.99, name: 'Hoodie' },
-  G180: { price: 29.00, name: 'Crewneck' },
-  MUG11: { price: 9.99, name: 'Mug' },
-  BC_HW: { price: 31.00, name: 'Premium Heavyweight Tee' },
-  LS_PREM: { price: 45.00, name: 'Premium Hoodie' },
-};
-
-const DESIGN_NAMES = {
-  'c30-08': 'We Never Lose Varsity', 'c30-09': 'We Never Lose Wordmark',
-  'c30-10': 'We Never Lose Hoodie', 'c30-24': 'More Money Retro',
-  'c30-25': 'More Money Hoodie', 'c30-26': 'More Money Mug',
-  'c30-05': 'Dog Hair Is My Glitter', 'c30-22': 'Retired 2026',
-  'c30-30': '876 Land We Love', 'c30-02': 'Dad Dictionary',
-};
-
-// The premium line's display names, so a buyer's Stripe page and receipt say
-// "Wah Gwaan" rather than the internal key. Kept inline for the same reason as
-// PRICES above; mirrors PREMIUM_PRODUCTS in lib/store-products.js.
-const PREMIUM_NAMES = {
-  'premium-wahgwaan-black': 'Wah Gwaan',
-  'premium-876-black': '876',
-  'premium-tallawah-black': 'Likkle But Tallawah',
-  'premium-notperfect-black': 'Not Perfect But Jamaican',
-  'premium-xmark-black': 'The Lost Jamaican X',
-  'premium-cho-black': 'Cho!',
-  'premium-rhaatid-black': 'Rhaatid!',
-  'premium-sooncome-black': 'Soon Come',
-  'premium-dunkno-black': 'Dun Kno',
-  'premium-kissmiteeth-black': 'Kiss Mi Teeth',
-  'premium-walkgood-black': 'Walk Good',
-  'premium-believe-black': 'Believe Inna Yuhself',
-  'premium-neverlose-black': 'We Never Lose',
-  'premium-money-black': 'More Money Than Last Year',
-  'premium-neverlose-hoodie-black': 'We Never Lose',
-  'premium-money-hoodie-black': 'More Money Than Last Year',
-};
 
 export async function POST(req) {
   try {
@@ -54,30 +17,28 @@ export async function POST(req) {
       return Response.json({ error: 'empty-cart' }, { status: 400 });
     }
 
-    const origin =
-      process.env.NEXT_PUBLIC_SITE_URL || req.headers.get('origin') || 'https://www.myriehq.com';
-
+    if (items.length > 20) return Response.json({ error: 'Please check out up to 20 items at a time.' }, { status: 400 });
+    const origin = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.myriehq.com';
     const line_items = [];
     const fulfil = [];
     const parcel = [];
-    for (const it of items.slice(0, 20)) {
-      const key = String(it.key || '');
-      const blankKey = String(it.blank || '');
-      const color = String(it.color || '');
-      const size = String(it.size || '');
-      const qty = Math.max(1, Math.min(10, parseInt(it.qty) || 1));
-      
-      const priceInfo = PRICES[blankKey];
-      if (!priceInfo) continue;
-      
-      const designName = DESIGN_NAMES[key] || PREMIUM_NAMES[key] || key;
-      const productName = `${designName} - ${priceInfo.name}`;
-      
+    for (const it of items) {
+      const product = CATALOGUE.find(p => p.source === 'customcat' && p.sellable && p.id === it?.key);
+      const { color, size, qty = 1, blank: blankKey } = it || {};
+      if (!product || product.blank !== blankKey || !product.colors.includes(color) ||
+          !product.sizes.includes(size) || !cc.blanks[blankKey]?.variants?.[`${color}|${size}`]?.catalogSku) {
+        return Response.json({ error: 'Please remove the unavailable item and select a current size.' }, { status: 400 });
+      }
+      if (!Number.isInteger(qty) || qty < 1 || qty > 10) {
+        return Response.json({ error: 'Choose 1 to 10 of each size and design per order.' }, { status: 400 });
+      }
+      const key = product.id;
+      const productName = `${product.name} - ${product.kindName}`;
       line_items.push({
         price_data: {
           currency: 'usd',
           product_data: { name: `${productName} (${color} / ${size})` },
-          unit_amount: Math.round(priceInfo.price * 100),
+          unit_amount: product.price,
         },
         quantity: qty,
       });
@@ -89,6 +50,9 @@ export async function POST(req) {
       return Response.json({ error: 'no-valid-items' }, { status: 400 });
     }
 
+    // Fulfilment and order lookup join these fields before reading the items.
+    const fields = fulfil.join(';').match(/.{1,480}/g);
+    if (fields.length > 4) return Response.json({ error: 'Please split this bag into two orders.' }, { status: 400 });
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
       line_items,
@@ -106,7 +70,7 @@ export async function POST(req) {
       cancel_url: `${origin}/store`,
       metadata: {
         type: 'customcat-merch',
-        fulfil: fulfil.join(';').substring(0, 480),
+        ...Object.fromEntries(fields.map((part, i) => [i ? 'fulfil' + (i + 1) : 'fulfil', part])),
       },
     });
 
