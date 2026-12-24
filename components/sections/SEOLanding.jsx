@@ -2,8 +2,9 @@
 import Reveal from '../motion/Reveal';
 import { Stagger, StaggerItem } from '../motion/Stagger';
 import Magnetic from '../motion/Magnetic';
-import SiteNav from '../layout/SiteNav';
-import Footer from '../layout/Footer';
+import { AcademyHeader, AcademyFooter } from '../layout/AcademyShell';
+import LanguageToggle from '../layout/LanguageToggle';
+import ThemeToggle from '../layout/ThemeToggle';
 import { useT } from '../../lib/i18n';
 
 /**
@@ -27,11 +28,13 @@ export default function SEOLanding({ ns }) {
   ];
 
   return (
-    <main className="myrie-marketing">
-      <SiteNav />
+    <>
+      <AcademyHeader />
+      <main className="myrie-marketing academy-service">
+      <div className="shell service-controls"><LanguageToggle /><ThemeToggle /></div>
 
       <section className="seo-hero shell">
-        <Reveal><span className="eyebrow">: {eyebrow}</span></Reveal>
+        <Reveal><span className="eyebrow">{eyebrow}</span></Reveal>
         <Reveal delay={0.1}>
           <h1 className="display seo-title">{k('title')} <em className="seo-italic">{k('italic')}</em></h1>
         </Reveal>
@@ -76,7 +79,8 @@ export default function SEOLanding({ ns }) {
         </Reveal>
       </section>
 
-      <Footer />
-    </main>
+      </main>
+      <AcademyFooter />
+    </>
   );
 }

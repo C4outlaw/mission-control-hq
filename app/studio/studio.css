@@ -4,7 +4,7 @@
 .studio-hero{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:center;padding:35px 0 90px}
 .studio-eyebrow{font-size:11px;letter-spacing:.19em;font-weight:800;color:#ffca45;margin:0 0 18px}
 .studio-hero h1{font-size:clamp(48px,6.5vw,85px);line-height:1.05;letter-spacing:-.06em;margin:0 0 28px;font-weight:600}
-.studio-hero h1 em{font-family:Georgia,serif;color:#ffca45;font-weight:400}
+.studio-hero h1 em{font-family:"Instrument Serif",Georgia,serif;font-size:1.12em;letter-spacing:-.025em;color:#ffca45;font-weight:400}
 .studio-intro{font-size:18px;line-height:1.7;color:#c7cbd1;max-width:660px}
 .studio-actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}
 .studio-primary,.studio-secondary{display:inline-flex;padding:15px 21px;border-radius:4px;font-size:14px;font-weight:700;text-decoration:none;align-items:center;justify-content:center}
@@ -64,13 +64,13 @@
 
 
 .studio-site {
-  font:16px/1.55 "Segoe UI",Arial,sans-serif;
+  font:16px/1.55 Manrope,Arial,sans-serif;
   --bg:#0b0d10;--bg-soft:#15181d;--ink:#faf9f5;--ink-2:#ebeef2;
   --muted:#c7cbd1;--muted-2:#adb4bf;--warm:#ffca45;--line:#343841;--line-2:#454b56;
   --surface:#15181d;--card:#15181d;
 }
 .studio-main {width:min(88%,1240px);margin:auto;padding:24px 0 60px}
-.studio-main :is(h1,h2,h3) {color:#faf9f5;font-family:Arial,sans-serif}
+.studio-main :is(h1,h2,h3) {color:#faf9f5;font-family:Manrope,Arial,sans-serif}
 .studio-main .studio-hero h1 {font-size:clamp(39px,5.3vw,76px);font-weight:700}
 .studio-main :is(.studio-primary,.studio-secondary) {border-radius:9px}
 .studio-main a:focus-visible,.studio-main button:focus-visible {outline:3px solid #ffca45;outline-offset:4px}

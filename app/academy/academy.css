@@ -8,7 +8,7 @@ body {
   color: #faf9f5;
   margin: 0;
   font:
-    16px/1.55 "Segoe UI",
+    16px/1.55 Manrope,
     Arial,
     sans-serif;
 }
@@ -195,14 +195,14 @@ h3 {
 }
 h1 {
   font:
-    700 clamp(54px, 5.8vw, 94px) / 1.03 Arial,
+    700 clamp(52px, 5.4vw, 90px) / 1.06 Manrope,
     sans-serif;
-  letter-spacing: -0.065em;
+  letter-spacing: -0.055em;
 }
 em {
-  font-family: Georgia, serif;
+  font-family: "Instrument Serif", Georgia, serif;
   font-weight: 400;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.025em;
 }
 h2 {
   font-size: clamp(34px, 3.3vw, 55px);
@@ -218,9 +218,10 @@ p {
   max-width: 66ch;
 }
 .hero p {
-  max-width: 470px;
+  max-width: 410px;
   margin: 24px 0 32px;
-  font-size: 19px;
+  font-size: 18px;
+  line-height: 1.58;
   color: #d1d4d9;
 }
 .actions {
@@ -229,7 +230,7 @@ p {
   margin-top: 24px;
 }
 .block {
-  padding: 55px 0;
+  padding: 48px 0;
 }
 .line {
   margin-bottom: 28px;
@@ -274,9 +275,11 @@ dialog {
 }
 .card:hover, .card:focus-visible {border-color:var(--gold)}
 .card .art img {display:block;object-fit:contain}
-.card {display:flex;flex-direction:column;padding:10px}
+.card {display:flex;flex-direction:column;padding:0;background:transparent;border:none;border-radius:0}
+.card:focus-visible {outline:2px solid var(--gold);outline-offset:5px}
+.card:hover h3 {color:var(--gold)}
 .card .art {border-radius:9px}
-.card .pad {display:flex;flex-direction:column;flex:1;padding:18px 10px 10px}
+.card .pad {display:flex;flex-direction:column;flex:1;padding:18px 0 10px}
 .course-meta {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
 .course-meta b {font-size:13px;color:var(--gold)}
 .course-action {margin-top:auto;padding-top:20px;font-size:15px;color:var(--gold)}
@@ -760,3 +763,13 @@ button:disabled {opacity:.55;cursor:not-allowed}
 #prompt {overflow-wrap:anywhere}
 .box label {display:block;margin-top:14px}
 @media(max-width:760px){.course-detail .course-cover{width:min(78%,260px);grid-row:1}.card{max-width:430px;width:100%;margin-inline:auto}.filters{gap:8px}.filters a{font-size:14px;padding:9px 13px}}
+.hero em{font-size:1.22em;line-height:1.04}
+.hero .actions {align-items:center;gap:clamp(14px,2vw,30px)}
+.hero .plain {border:0;padding:10px 0}
+.hero .hint {font-size:13px}
+#catalogue {scroll-margin-top:76px;outline:none}
+#catalogue .line {display:flex;justify-content:space-between;align-items:center}
+#catalogue .line a {color:var(--gold)}
+.card .art img{transition:transform .25s ease}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.card:hover .art img{transform:scale(1.018)}}
+@media(max-width:760px){.hero h1{font-size:clamp(35px,10.6vw,63px)}.hero .cta{padding:13px 16px;font-size:14px}.hero .plain{font-size:14px}.hero .actions{margin-top:18px}.hero .wrap{padding-top:47vw}.block{padding-block:36px}.hero .hint{margin-top:12px}}

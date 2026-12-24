@@ -21,7 +21,7 @@ const localBusinessSchema = {
 
 const services = [
   ['Website review', 'Find out where a visitor gets stuck on the way to a call, booking or order.', '/studio#rates', 'View rates'],
-  ['Social video', 'Show how a product works or take viewers behind the scenes of your business.', '/studio#showreel', 'See the films'],
+  ['Social video', 'Show how a product works or take viewers behind the scenes of your business.', '/projects', 'See the films'],
   ['Local search', 'Help nearby customers find your location, hours and services.', '/local-seo-orlando', 'Explore local SEO'],
 ];
 

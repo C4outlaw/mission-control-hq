@@ -5,6 +5,7 @@
  * typed in cold from a receipt email.
  */
 
+import { AcademyHeader, AcademyFooter } from '../../../components/layout/AcademyShell';
 import OrderLookup from './OrderLookup';
 import '../store.css';
 
@@ -18,16 +19,15 @@ export default async function OrdersPage({ searchParams }) {
   const { number = '', email = '' } = await searchParams;
 
   return (
-    <main className="ord-page">
+    <><AcademyHeader path="/store" /><main className="ord-page">
       <div className="ord-wrap">
         <p className="ord-eyebrow">The Lost Jamaican</p>
         <h1 className="ord-head">Check on your order</h1>
         <p className="ord-lede">
-          Your order number is on your receipt and on the page you saw after paying.
-          It looks like <strong>TLJ-XXXXXXXX</strong>.
+          Find your order number on your receipt. It looks like <strong>TLJ-XXXXXXXX</strong>.
         </p>
         <OrderLookup initialNumber={number} initialEmail={email} />
       </div>
-    </main>
+    </main><AcademyFooter /></>
   );
 }

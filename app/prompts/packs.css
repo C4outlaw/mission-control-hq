@@ -4,7 +4,7 @@
   color: #faf9f5;
   text-shadow: none;
   font:
-    16px/1.55 "Segoe UI",
+    16px/1.55 Manrope,
     Arial,
     sans-serif;
   padding-bottom: 70px;
@@ -180,3 +180,27 @@
 .packShop .trial {display:block;width:fit-content;color:#ffca45;margin:16px 0;font-weight:600}
 .packShop .trial:hover {text-decoration:underline}
 @media(max-width:760px){.packShop .packGrid{grid-template-columns:1fr}.packShop .product{width:100%;max-width:430px;margin-inline:auto}}
+.packIntro, .findPack, .packGroups {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.packIntro em {font:italic 400 1.15em/1 'Instrument Serif',Georgia,serif;color:#ffca45;letter-spacing:-.02em}
+.packIntro h1,.packShop .packIntro .trial{margin:0}
+.packShop .findPack{margin:28px 0}
+.packShop .search {margin:0;flex:1 1 280px}
+.packGroups {gap:4px}
+.packShop .packGroups button {font-size:14px;background:transparent;border:1px solid transparent;font-weight:650;padding:10px 14px}
+.packShop .packGroups [aria-pressed=true] {border-color:#665631;color:#ffce60;background:#242016}
+.packShop .sharePack{padding:0;background:none;border:0;color:#ffca45;font-size:14px}
+.packShop .product {border-color:transparent;background:none;padding:0}
+.packShop .product:hover {border-color:transparent}
+.packShop .product:hover h2 {color:#ffca45}
+@media(max-width:760px){
+ .packShop .findPack {margin:20px 0 12px}
+ .packShop .packGroups button{padding:9px 10px;font-size:13px}
+ .packShop .product {display:grid;grid-template-columns:34% minmax(0,1fr);align-items:center;gap:14px;border-radius:0;border-top:1px solid #282c34;padding:16px 0;max-width:none}
+ .packShop .product div{padding:0}
+ .packShop .product h2{font-size:clamp(18px,5vw,23px);letter-spacing:-.03em;margin:5px 0}
+ .packShop .product p{font-size:14px;margin:6px 0}
+ .packShop .product small{letter-spacing:.05em;font-size:11px}
+ .packShop .product b{font-size:14px}
+ .packShop .episodeCase{gap:2px;padding:2px}
+ .packShop .packGrid{gap:0}
+}

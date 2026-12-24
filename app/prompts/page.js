@@ -26,6 +26,7 @@ export default function PromptsPage() {
   const [selected, select] = useState(null);
   const [query, search] = useState("");
   const searchBox = useRef(null);
+  const [group, setGroup] = useState("All");
   const [amount, setAmount] = useState(String(BASE.defaultAmount / 100));
   const [picked, setPicked] = useState([]);
   const [busy, setBusy] = useState(false);
@@ -50,10 +51,11 @@ export default function PromptsPage() {
   }, []);
   const pack = PACKS.find((p) => p.id === selected);
   const results = shelf.filter((p) =>
+    (group === "All" || (group === "Episodes" ? p.watch : !p.watch)) &&
     [p.subject, p.tagline, p.name, p.id, p.watch]
       .join(" ")
-      .toLowerCase()
-      .includes(query.trim().toLowerCase()),
+      .normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
+      .includes(query.trim().normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()),
   );
   const cents = Math.round(Number(amount) * 100);
   const total =
@@ -104,28 +106,32 @@ export default function PromptsPage() {
       <main>
         {!pack ? (
           <>
-            <small>THE LOST JAMAICAN</small>
-            <h1>Video prompt packs</h1>
-            <p>
-              Find a video or start with a guide. Each pack starts at{" "}
-              {money(BASE.minAmount)} USD. After payment, we email a private
-              download link.
-            </p>
-            <a className="trial" href="/academy#resources">New to prompts? Try a free example →</a>
+            <div className="packIntro">
+              <h1>Prompt <em>packs</em></h1>
+              <a className="trial" href="/academy#resources">Try a free prompt →</a>
+            </div>
+            <p>From {money(BASE.minAmount)} USD · Private download by email</p>
             {selected && (
               <p role="alert">
                 That pack is unavailable. Choose an available pack below.
               </p>
             )}
-            <input
-              className="search"
-              type="search"
-              placeholder="Search by video title or artist"
-              aria-label="Search by video title or artist"
-              ref={searchBox}
-              defaultValue={query}
-              onChange={(e) => search(e.target.value)}
-            />
+            <div className="findPack">
+              <input
+                className="search"
+                type="search"
+                placeholder="Search by video title or artist"
+                aria-label="Search by video title or artist"
+                ref={searchBox}
+                defaultValue={query}
+                onChange={(e) => search(e.target.value)}
+              />
+              <div className="packGroups" role="group" aria-label="Pack type">
+                {["All", "Episodes", "Guides & artists"].map(g => (
+                  <button key={g} aria-pressed={group === g} onClick={() => setGroup(g)}>{g}</button>
+                ))}
+              </div>
+            </div>
             <div className="packGrid">
               {results.map((p, index) => (
                 <a
@@ -150,6 +156,7 @@ export default function PromptsPage() {
                 <button onClick={() => {
                   searchBox.current.value = "";
                   search("");
+                  setGroup("All");
                   searchBox.current.focus();
                 }}>Show all packs</button>
               </p>
@@ -168,7 +175,7 @@ export default function PromptsPage() {
               <section>
                 <small>THE LOST JAMAICAN · DIGITAL DOWNLOAD</small>
                 <h1>{pack.subject}</h1>
-                <p>{pack.blurb}</p>
+                <p>{pack.watch ? pack.tagline + ". Make a 16-second adaptation with text, image and video tools. Credits and source footage are separate." : pack.blurb}</p>
                 {pack.practice && <p><b>Start here</b> · Includes a copyable text exercise, an example to try and a checklist for reviewing the result. AI tools and credits are separate.</p>}
                 {pack.includes && (
                   <ul>
@@ -177,7 +184,7 @@ export default function PromptsPage() {
                     ))}
                   </ul>
                 )}
-                <a className="trial" href="/academy#resources">Try the free prompt builder →</a><button onClick={share}>Copy pack link</button>{" "}
+                <button className="sharePack" onClick={share}>Copy pack link</button>{" "}
                 <span role="status">{copied}</span>
                 <form onSubmit={buy}>
                   <label>
