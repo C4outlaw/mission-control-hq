@@ -32,7 +32,7 @@ const refresh = unstable_cache(async day=>{
   const results = await Promise.all([...feeds,...list.map(row=>row[3])].map(check));
   return {day,checked:new Date().toISOString(),links:results.slice(2),
     updates:results.slice(0,2).flat().sort((a,b)=>b.date-a.date)};
-},['yard-directory-v1'],{revalidate:86400});
+},['yard-directory-v2'],{revalidate:86400});
 
 export async function GET(){
   const day = new Date(Date.now()-5*3600000).toISOString().slice(0,10);
