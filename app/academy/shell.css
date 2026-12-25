@@ -54,3 +54,5 @@ footer.hq-foot {border-top:1px solid #303338}
 .academy-service .seo-hero {padding-top:clamp(32px,5vw,72px)}
 .academy-service :is(.seo-title,.tropical-h2,.lead),.ord-page :is(.ord-head,.ord-lede){font-family:Manrope,Arial,sans-serif}
 .academy-service .seo-title .seo-italic {font:italic 400 1.09em/1 "Instrument Serif",Georgia,serif}
+
+.hq-head .hq-inner nav{flex-wrap:wrap;justify-content:center}

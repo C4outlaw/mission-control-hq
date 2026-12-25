@@ -1,0 +1,33 @@
+<section class="intro"><a href="/resources" class="stamp">← JAMAICA RESOURCE CENTRE</a>
+<h1>Your next <em>job.</em></h1><p>Build a professional résumé for free. No account, payment or email required. Your answers stay in this tab until you print, download or share. Save a copy before leaving.</p></section>
+<noscript>Enable JavaScript to build a résumé.</noscript>
+<div class="workspace">
+<section id="editor">
+<h2>01 &nbsp; Contact details</h2>
+<label>Full name<input id="full" autocomplete="off" placeholder="Your name"></label>
+<label>Job you want<input id="role" placeholder="Front desk agent"></label>
+<label>Town and parish<input id="town" placeholder="Montego Bay, St James"></label>
+<label>Phone<input id="phone" type="tel" autocomplete="off"></label>
+<label>Email for employers (optional)<input id="email" type="email" autocomplete="off"></label>
+<p>Leave out your TRN, ID numbers and exact street address.</p>
+<h2>02 &nbsp; What you bring</h2>
+<label>Profile<textarea id="summary" placeholder="In two sentences, describe your strengths and the work you want to do."></textarea></label>
+<label>Skills<textarea id="skills" placeholder="Customer service, stock checks, Excel"></textarea></label>
+<h2>03 &nbsp; Experience</h2>
+<p>First job? Include school projects, volunteer work or helping in a family business. Stick to things you actually did.</p>
+<div id="jobs"></div><button id="add">+ Add experience</button>
+<template id="entry"><fieldset><legend>Work or project</legend>
+<label>Role and organisation<input placeholder="Sales assistant · Family shop"></label>
+<label>Dates<input placeholder="June 2024 – August 2025"></label>
+<label>What did you accomplish?<textarea placeholder="One result per line. Example: Checked stock and recorded daily sales for 30 products."></textarea></label>
+<button type="button">Remove entry</button></fieldset></template>
+<h2>04 &nbsp; Qualifications</h2>
+<label>Education and training<textarea id="education" placeholder="School or training centre, qualification, year. Include relevant CSEC or CAPE subjects."></textarea></label>
+<label>Certifications and awards<textarea id="certs" placeholder="Certificate, provider, year"></textarea></label>
+<button id="clear">Clear my details</button>
+</section>
+<section id="output"><div class="controls"><h2>Live preview</h2>
+<label>Layout<select id="style"><option>Modern</option><option>Classic</option></select></label>
+<p>Check your contact details. To make a PDF, choose Save as PDF in the print menu where available. Turn off browser headers and footers.</p>
+<div class="row"><button class="go" id="print">Print / Save PDF</button><button id="save">Download editable RTF</button><button hidden id="share">Share RTF / Email</button></div>
+<p id="feedback" role="status"></p></div><div id="paper"></div></section></div>

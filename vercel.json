@@ -1,0 +1,1 @@
+{"crons":[{"path":"/resources/daily","schedule":"0 10 * * *"}]}

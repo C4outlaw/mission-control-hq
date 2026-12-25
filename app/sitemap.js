@@ -3,6 +3,8 @@ export default function sitemap() {
   const now = new Date();
 
   return [
+    { url: base + '/resources', changeFrequency: 'daily' },
+    { url: base + '/resume', changeFrequency: 'monthly' },
     { url: `${base}/studio`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: base + '/academy', lastModified: now, changeFrequency: 'weekly', priority: 1 },
     {
