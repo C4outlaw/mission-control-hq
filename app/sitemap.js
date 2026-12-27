@@ -8,12 +8,6 @@ export default function sitemap() {
     { url: `${base}/studio`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: base + '/academy', lastModified: now, changeFrequency: 'weekly', priority: 1 },
     {
-      url: `${base}/about`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
       url: `${base}/store`,
       lastModified: now,
       changeFrequency: 'weekly',
