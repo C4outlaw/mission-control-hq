@@ -1168,5 +1168,23 @@
     "watch": "https://www.youtube.com/watch?v=QhFT-DcbPtg",
     "posted": "2026-12-24 07:29",
     "strip": "/prompts/covers/3-weeks-of-garbage-in-montego-bay-wheres-the-truck-jamaica-strip.webp"
+  },
+  {
+    "id": "the-small-flame-that-won",
+    "subject": "The Small Flame That Won",
+    "name": "The Small Flame That Won — Prompt Pack",
+    "tagline": "All 45 shots behind the film",
+    "blurb": "The complete prompts behind “The Small Flame That Won”: the script, a start-picture prompt and a motion prompt for all 45 shots, the thumbnail and the post. Works with an image generator and an image-to-video tool. AI credits are separate, and the host’s own pictures are left out.",
+    "metric": "91 prompts",
+    "includes": [
+      "PDF and copyable text file in one ZIP",
+      "45 start-picture prompts and 45 motion prompts, in film order",
+      "Full script, thumbnail prompt and post text"
+    ],
+    "file": "the-small-flame-that-won-prompt-pack.zip",
+    "cover": "/prompts/covers/the-small-flame-that-won-v3.jpg",
+    "watch": "https://www.youtube.com/watch?v=G9Woy0PBVN0",
+    "posted": "2026-12-27 15:14",
+    "strip": "/prompts/covers/the-small-flame-that-won-strip.webp"
   }
 ]
